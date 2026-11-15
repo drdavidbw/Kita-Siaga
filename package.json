@@ -1,0 +1,12 @@
+{
+  "name": "kitasiaga",
+  "version": "0.1.0",
+  "description": "Kita Siaga — pertolongan pertama untuk semua (PWA offline, RS Panti Rapih)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node serve.mjs",
+    "dev": "node build.mjs && node serve.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

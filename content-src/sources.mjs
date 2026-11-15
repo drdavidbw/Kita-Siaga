@@ -1,0 +1,18 @@
+// Daftar pustaka. Setiap kartu wajib mengutip id di sini beserta lokasi (halaman/bab).
+// rank = urutan hierarki sumber (blueprint v0.2): 1 AHA, 2 ERC, 3 IFRC, 4 aturan Indonesia, 5 internal.
+export const sources = [
+  { id: 'aha-2025', rank: 1, title: 'Pedoman AHA 2025 untuk RJP dan Perawatan Kardiovaskular Darurat (Bagian 6 dan 7: BHD dewasa dan anak)', publisher: 'American Heart Association', year: 2025, file: 'Modul Kedokteran Emergency/AHA-CPR-ECC-Circulation-2025.pdf', note: 'Halaman memakai penomoran jurnal (S4xx), Circulation 2025;152(suppl 2). Bagian 6 = S424–S447, Bagian 7 = S448–S478. Diverifikasi terhadap PDF 14 Nov 2026.' },
+  { id: 'aha-2024-drowning', rank: 1, title: '2024 AHA/AAP Focused Update on Special Circumstances: Resuscitation Following Drowning', publisher: 'American Heart Association / American Academy of Pediatrics', year: 2024, file: 'Modul Kedokteran Emergency/AHA for drowning case.pdf', note: 'Circulation 2024;150:e501–e516.' },
+  { id: 'erc-2025-fa', rank: 2, title: 'ERC Guidelines 2025: First Aid', publisher: 'European Resuscitation Council', year: 2025, file: 'Guidelines/ERC Guidelines 2025 - First Aid.pdf' },
+  { id: 'erc-2025-bls', rank: 2, title: 'ERC Guidelines 2025: Adult Basic Life Support', publisher: 'European Resuscitation Council', year: 2025, file: 'Guidelines/ERC Guidelines 2025 - Adult Basic Life Support.pdf' },
+  { id: 'erc-2025-pls', rank: 2, title: 'ERC Guidelines 2025: Paediatric Life Support', publisher: 'European Resuscitation Council', year: 2025, file: 'Guidelines/ERC Guidelines 2025 - Pediatric Life Support.pdf' },
+  { id: 'ifrc-2025', rank: 3, title: 'International First Aid, Resuscitation and Education Guidelines 2025', publisher: 'IFRC', year: 2025, file: 'Guidelines/INTERNATIONAL FIRST AID,RESUSCITATION AND EDUCATION GUIDELINES 2025.pdf' },
+  { id: 'kemenkes-119', rank: 4, title: 'Layanan 119 (Public Safety Center), Kementerian Kesehatan RI', publisher: 'Kemenkes RI', year: 2023 },
+  { id: 'hb-awam-2026', rank: 5, title: 'KITA SIAGA: Buku Pegangan Masyarakat Awam (kartu)', publisher: 'RS Panti Rapih Yogyakarta', year: 2026, file: 'Modul/KITA-SIAGA-awam-kartu.pdf' },
+  { id: 'hb-remaja-2026', rank: 5, title: 'KITA SIAGA: Buku Pegangan Remaja dan Pemuda (kartu)', publisher: 'RS Panti Rapih Yogyakarta', year: 2026, file: 'Modul/KITA-SIAGA-remaja-kartu.pdf' },
+  { id: 'hb-anak-2026', rank: 5, title: 'KITA SIAGA: Buku Kegiatan Anak SD kelas 4–6, Penolong Cilik (kartu)', publisher: 'RS Panti Rapih Yogyakarta', year: 2026, file: 'Modul/KITA-SIAGA-anak-kartu.pdf' },
+  { id: 'kemenkes-rabies-2019', rank: 4, title: 'Buku Saku Rabies: Petunjuk Teknis Penatalaksanaan Kasus Gigitan Hewan Penular Rabies di Indonesia', publisher: 'Kemenkes RI, Ditjen P2P', year: 2019, file: 'Modul Kedokteran Emergency/BUKU SAKU RABIES Indonesia.pdf', note: 'Halaman = nomor cetak (halaman PDF dikurangi 8).' },
+  { id: 'start-remm', rank: 3, title: 'START Adult Triage Algorithm', publisher: 'US HHS, Radiation Emergency Medical Management (REMM)', year: 2026, file: 'Kita SIAGA/Guidelines/START Adult Triage Algorithm.pdf', note: 'Diagram algoritma ada di hlm. 2 PDF (dicetak 14 Nov 2026).' },
+  { id: 'bazyar-2019', rank: 3, title: 'Triage Systems in Mass Casualty Incidents and Disasters: A Review Study with A Worldwide Approach', publisher: 'Open Access Maced J Med Sci 2019;7(3):482–494', year: 2019, file: 'Kita SIAGA/Guidelines/Triage Systems in Mass Casualty Incidents and Disasters.pdf', note: 'START diuraikan di hlm. 483 (PDF hlm. 2).' },
+  { id: 'mk-114-2023', rank: 4, title: 'Putusan Mahkamah Konstitusi 114/PUU-XXI/2023', publisher: 'Mahkamah Konstitusi RI', year: 2023, file: 'Legal Aspect Emergency Assistance in Indonesia' },
+];

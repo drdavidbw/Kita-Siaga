@@ -1,0 +1,33 @@
+{
+  // Kita Siaga: satu Worker untuk PWA statis, /api, dan pengawas batas Cloudflare.
+  "name": "kitasiaga",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/v/*"]
+  },
+  // Cek pemakaian tiap 2 jam; peringatan dikirim sekali per ambang per hari.
+  "triggers": { "crons": ["0 */2 * * *"] },
+  // Domain utama: kitasiaga.org. kitasiaga.pantirapih.com TIDAK dipasang di Worker; ia dialihkan (301, path dan query dipertahankan) lewat Redirect Rule di zona pantirapih.com.
+  "routes": [{ "pattern": "kitasiaga.org", "custom_domain": true }],
+  "build": { "command": "node build.mjs --release" },
+  // KV untuk kunci dedupe pengawas (dibuat 14 Nov 2026 lewat konektor Cloudflare)
+  "kv_namespaces": [{ "binding": "WATCH", "id": "7cc2eb5cbe164d1a86c8d8d2c0e18555" }],
+  "vars": { "CF_PLAN": "free" }
+  // Sebelum pengawas aktif:
+  //   1. KV WATCH: sudah dibuat dan dipasang di atas
+  //   2. buat token API (izin Account Analytics: Read DAN D1: Read) lalu: wrangler secret put CF_API_TOKEN
+  //   3. wrangler secret put CF_ACCOUNT_ID
+  //   4. salah satu kanal peringatan:
+  //        wrangler secret put TELEGRAM_BOT_TOKEN  dan  wrangler secret put TELEGRAM_CHAT_ID
+  //        wrangler secret put ALERT_WEBHOOK_URL   (mis. https://ntfy.sh/<topik-rahasia>)
+  //   5. wrangler secret put ADMIN_TOKEN  (acak, minimal 32 karakter, mis. `openssl rand -hex 24`; untuk GET /api/usage dengan header Authorization: Bearer ...)
+  //   5b. setelah deploy: GET /api/health (bagian watcher harus kv, apiToken, channel = true dan problems kosong), lalu GET /api/usage sekali; `problems` harus kosong
+  //   5c. tambahkan Rate Limiting Rule Cloudflare untuk path /api/* (mis. 30 permintaan per menit per IP) agar tidak menghabiskan 100.000 permintaan Worker per hari
+  //   5d. opsional: BUDGET_REQUESTS (anggaran lunak permintaan harian di paket berbayar, bawaan 2.000.000)
+  //   6. setelah database D1 dibuat (Fase 3): "d1_databases" + wrangler secret put D1_DATABASE_ID
+  //   7. setelah naik ke Workers Paid: ubah CF_PLAN menjadi "paid"
+}
