@@ -26,7 +26,7 @@ export const cards = [
     intro: 'Henti jantung: korban tidak merespons dan tidak bernapas normal. Napas megap-megap atau mengorok pelan bukan napas normal. Awam tidak perlu meraba nadi. [1][2]',
     steps: [
       { t: 'Pastikan aman', d: 'Lakukan 3A (Kartu 1).' },
-      { t: 'Cek respons', d: 'Tepuk kedua bahu dan panggil keras: “Pak! Pak! Bangun!” Tetap tidak merespons? Beri rangsang nyeri: cubit otot di antara leher dan bahu. (Kebijakan Kita Siaga, disahkan dr. David Ong 2026-11-15.)' },
+      { t: 'Cek respons', d: 'Tepuk kedua bahu dan panggil keras: “Pak! Pak! Bangun!” Tetap tidak merespons? Beri rangsang nyeri: cubit otot di antara leher dan bahu.' },
       { t: 'Minta bantuan', d: 'Tidak merespons? Telepon 119 dengan pengeras suara, suruh orang lain mengambil AED.' },
       { t: 'Lihat napas', d: 'Lihat dada dan wajah paling lama 10 detik. Tidak bernapas atau megap-megap? Mulai tekan dada.' },
       { t: 'Posisi tangan', d: 'Korban telentang di alas keras. Pangkal telapak tangan di tengah dada (separuh bawah tulang dada), tangan lain di atasnya, jari mengunci.' },

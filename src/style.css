@@ -60,3 +60,4 @@ label{display:block;font-weight:600;margin:12px 0 4px}
 .seg a.on,.seg a[aria-current]{border-color:currentColor;background:rgba(0,0,0,.06)}
 .video{background:#eef3f7;border-left:6px solid var(--ink)}
 .vstage video{width:100%;max-height:70vh;border-radius:8px;background:#000;display:block}
+.install{background:#eef6ef;border-left:6px solid #1d6b3a}

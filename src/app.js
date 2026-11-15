@@ -32,6 +32,19 @@ function setTab(t) { document.querySelectorAll('.tabs a').forEach(a => { if (a.d
 const splitLead = x => { const [a, ...b] = x.split(': '); return b.length ? [h('b', {}, a), b.join(': ')] : x; };
 
 // ---------- Darurat
+// Tombol pasang aplikasi: Android/Chrome memakai prompt bawaan; iPhone dan peramban lain diberi petunjuk. Tidak tampil bila sudah terpasang.
+let installEv = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; if (DB && ['', '#', '#/', '#/siapkan'].includes(location.hash)) route(); });
+window.addEventListener('appinstalled', () => { installEv = null; store.set('terpasang', true); if (DB) route(); });
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function installBox() {
+  if (standalone() || store.get('terpasang', false)) return null;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const kids = [h('h3', {}, 'PASANG DI PONSEL'), h('p', { class: 'meta' }, 'Buka dari layar utama, tetap jalan tanpa internet.')];
+  if (installEv) kids.push(h('button', { class: 'btn green', type: 'button', onclick: async () => { const e = installEv; installEv = null; try { await e.prompt(); await e.userChoice; } catch {} route(); } }, 'Pasang aplikasi Kita Siaga'));
+  else kids.push(h('p', {}, ios ? 'Di Safari: ketuk tombol Bagikan, lalu “Tambahkan ke Layar Utama”.' : 'Di Chrome: buka menu ⋮, lalu “Instal aplikasi” atau “Tambahkan ke layar utama”.'));
+  return h('div', { class: 'box install' }, kids);
+}
 function darurat() {
   setTab('darurat');
   const tiles = DB.cards.filter(c => c.tile && c.id !== 'rjp-aed-dewasa').sort((a, b) => a.no - b.no);
@@ -45,6 +58,7 @@ function darurat() {
     h('div', { class: 'grid' }, tiles.map(c => h('a', { class: 'tile', href: '#/k/' + c.id }, c.tile))),
     h('p', { class: 'meta' }, 'Pertolongan pertama, bukan pengobatan. Lakukan hanya yang sudah Anda latih.'),
     DB.release ? null : h('p', {}, h('span', { class: 'draft' }, 'DRAF'), ' Isi belum disahkan dr. David.'),
+    installBox(),
   );
 }
 
@@ -254,6 +268,7 @@ function siapkan() {
   });
   screen(
     h('h1', {}, 'Siapkan'),
+    installBox(),
     h('p', { class: 'meta' }, 'Tersimpan hanya di perangkat ini. Tidak dikirim ke mana pun.'),
     h('h2', {}, 'Nomor penting'),
     h('div', {}, NUM.map(([n, v]) => h('div', { class: 'num' }, n, h('a', { href: 'tel:' + v }, v)))),
