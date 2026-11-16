@@ -26,3 +26,6 @@ Tanggal: 2026-11-15. Yang ditinjau: naskah 9 adegan di `Videos/anim/scenes.py` d
 
 ## Tindak lanjut 2026-11-15 (malam)
 - **K1 selesai:** dr. David memutuskan mengubah kartu. Kartu `rjp-aed-dewasa` naik ke v0.1.1 dengan kalimat rangsang nyeri, diberi label eksplisit "Kebijakan Kita Siaga, disahkan dr. David Ong 2026-11-15" (tidak diberi sitasi seolah-olah dari AHA/ERC; sumber tertulis hanya menyebut rangsang nyeri dalam skala AVPU). Video v5 kini sesuai kartu; bidang `deviasi` dihapus. Nathan belum meninjau ulang teks kartu baru: tandai bila dr. David ingin.
+
+## Keputusan akhir 2026-11-16
+dr. David menarik rangsang nyeri dari kartu dan video: penolong awam tidak perlu memeriksa itu karena dapat memperpanjang waktu sebelum tindakan. Sesuai dengan temuan K1 (tidak bersumber untuk awam). Kartu v0.1.2 (teks cek respons kembali ke tepuk bahu dan panggil keras), video v6 (adegan 1 tanpa rangsang nyeri, 153 dtk). K1 selesai; tidak ada deviasi dari kartu yang tersisa.

@@ -21,12 +21,12 @@ export const cards = [
     legal: 'Menolong orang yang dalam bahaya adalah tindakan mulia. Utamakan keselamatan Anda, telepon 119, dan tolong sesuai yang sudah Anda latih.',
   },
   {
-    id: 'rjp-aed-dewasa', nathan: { round: 'R2', date: '2026-11-14' },  no: 2, track: 'awam', tracks: ['awam', 'remaja'], title: 'RJP dan AED untuk dewasa', tile: 'Roboh, tidak sadar', version: '0.1.1', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-11-15' }, reviewed: '2026-11-14',
+    id: 'rjp-aed-dewasa', nathan: { round: 'R2', date: '2026-11-14' },  no: 2, track: 'awam', tracks: ['awam', 'remaja'], title: 'RJP dan AED untuk dewasa', tile: 'Roboh, tidak sadar', version: '0.1.2', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-11-15' }, reviewed: '2026-11-14',
     sources: [{ ref: HB, loc: 'Kartu 2, hlm. 7–11' }, ahaAt('Bagian 7 (BHD dewasa), Circulation 2025;152(suppl 2): algoritma awam Gambar 2 hlm. S452; pengenalan henti jantung dan napas agonal S455; semua penolong menekan dada, telepon 119 lebih dulu S456; ganti penekan tiap ±2 menit S462; kedalaman ≥5 cm (hindari >6 cm) dan laju 100–120/menit S463; bantalan AED S470; RJP sampai AED terpasang S471')],
     intro: 'Henti jantung: korban tidak merespons dan tidak bernapas normal. Napas megap-megap atau mengorok pelan bukan napas normal. Awam tidak perlu meraba nadi. [1][2]',
     steps: [
       { t: 'Pastikan aman', d: 'Lakukan 3A (Kartu 1).' },
-      { t: 'Cek respons', d: 'Tepuk kedua bahu dan panggil keras: “Pak! Pak! Bangun!” Tetap tidak merespons? Beri rangsang nyeri: cubit otot di antara leher dan bahu.' },
+      { t: 'Cek respons', d: 'Tepuk kedua bahu dan panggil keras: “Pak! Pak! Bangun!”' },
       { t: 'Minta bantuan', d: 'Tidak merespons? Telepon 119 dengan pengeras suara, suruh orang lain mengambil AED.' },
       { t: 'Lihat napas', d: 'Lihat dada dan wajah paling lama 10 detik. Tidak bernapas atau megap-megap? Mulai tekan dada.' },
       { t: 'Posisi tangan', d: 'Korban telentang di alas keras. Pangkal telapak tangan di tengah dada (separuh bawah tulang dada), tangan lain di atasnya, jari mengunci.' },
@@ -39,7 +39,7 @@ export const cards = [
     jangan: ['Menekan di atas perut atau ujung tulang dada, atau di kasur empuk.', 'Menunda tekan dada untuk mencari denyut nadi atau menunggu napas kembali.', 'Menyentuh korban saat AED menganalisis atau memberi kejutan.'],
     ingat: 'Tidak sadar dan tidak bernapas normal: telepon 119, tekan dada kuat dan cepat di tengah dada, pakai AED secepatnya.',
     // Video pelengkap (Fase 2). cardVersion harus sama dengan version kartu, bila tidak video dianggap usang.
-    video: { id: 'rjp-aed-dewasa', file: 'rjp-aed-dewasa.mp4', poster: 'rjp-aed-dewasa.jpg', seconds: 157, voice: 'sintetis', cardVersion: '0.1.1', approved: { by: 'dr. David Ong', date: '2026-11-15' }, nathan: { round: 'V1', date: '2026-11-15', file: 'NATHAN_REVIEW_V1_video-rjp-aed-dewasa.md' } },
+    video: { id: 'rjp-aed-dewasa', file: 'rjp-aed-dewasa.mp4', poster: 'rjp-aed-dewasa.jpg', seconds: 153, voice: 'sintetis', cardVersion: '0.1.2', approved: { by: 'dr. David Ong', date: '2026-11-15' }, nathan: { round: 'V1', date: '2026-11-15', file: 'NATHAN_REVIEW_V1_video-rjp-aed-dewasa.md' } },
   },
   {
     id: 'rjp-anak-bayi', nathan: { round: 'R3', date: '2026-11-14' }, no: 3, track: 'awam', tracks: ['awam', 'remaja'], title: 'RJP anak dan bayi', tile: 'Anak atau bayi tidak sadar', version: '0.1.0', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-11-14' }, reviewed: '2026-11-14',
