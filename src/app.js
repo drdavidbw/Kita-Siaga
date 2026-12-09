@@ -40,8 +40,8 @@ const standalone = () => matchMedia('(display-mode: standalone)').matches || nav
 function installBox() {
   if (standalone() || store.get('terpasang', false)) return null;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const kids = [h('h3', {}, 'PASANG DI PONSEL'), h('p', { class: 'meta' }, 'Buka dari layar utama, tetap jalan tanpa internet.')];
-  if (installEv) kids.push(h('button', { class: 'btn green', type: 'button', onclick: async () => { const e = installEv; installEv = null; try { await e.prompt(); await e.userChoice; } catch {} route(); } }, 'Pasang aplikasi Kita Siaga'));
+  const kids = [h('h3', {}, 'Pasang di ponsel'), h('p', { class: 'meta' }, 'Buka dari layar utama, tetap jalan tanpa internet.')];
+  if (installEv) kids.push(h('button', { class: 'btn primary', type: 'button', onclick: async () => { const e = installEv; installEv = null; try { await e.prompt(); await e.userChoice; } catch {} route(); } }, 'Pasang aplikasi Kita Siaga'));
   else kids.push(h('p', {}, ios ? 'Di Safari: ketuk tombol Bagikan, lalu “Tambahkan ke Layar Utama”.' : 'Di Chrome: buka menu ⋮, lalu “Instal aplikasi” atau “Tambahkan ke layar utama”.'));
   return h('div', { class: 'box install' }, kids);
 }
@@ -51,7 +51,7 @@ function darurat() {
   screen(
     h('h1', {}, 'Ada keadaan darurat?'),
     h('div', { class: 'stack' },
-      h('a', { class: 'btn red big', href: '#/roboh' }, 'Roboh, tidak sadar'),
+      h('a', { class: 'btn primary big', href: '#/roboh' }, 'Roboh, tidak sadar'),
       h('a', { class: 'btn big', href: '#/119' }, 'Cara bicara dengan 119'),
       h('a', { class: 'btn big', href: '#/roboh/usia' }, 'Pemandu tekan dada (RJP)')),
     h('h2', {}, 'Kejadian lain'),
@@ -84,14 +84,14 @@ function roboh(step = 'start') {
   setTab('darurat');
   const f = FLOW[step];
   const bt = [];
-  if (f.call) bt.push(h('a', { class: 'btn red big', href: 'tel:119' }, 'Telepon 119'));
-  if (f.go) bt.push(h('a', { class: 'btn red big', href: f.go }, 'Mulai pemandu tekan dada'));
-  if (f.yes) bt.push(h('a', { class: 'btn green big', href: '#/roboh/' + f.yes[1] }, f.yes[0]));
-  if (f.skip) bt.push(h('a', { class: 'btn green big', href: '#/roboh/' + f.skip[1] }, f.skip[0]));
+  if (f.call) bt.push(h('a', { class: 'btn emergency big', href: 'tel:119' }, 'Telepon 119'));
+  if (f.go) bt.push(h('a', { class: 'btn primary big', href: f.go }, 'Mulai pemandu tekan dada'));
+  if (f.yes) bt.push(h('a', { class: 'btn primary big', href: '#/roboh/' + f.yes[1] }, f.yes[0]));
+  if (f.skip) bt.push(h('a', { class: 'btn primary big', href: '#/roboh/' + f.skip[1] }, f.skip[0]));
   (f.opts || []).forEach(o => bt.push(h('a', { class: 'btn big', href: '#/roboh/' + o[1] }, o[0])));
-  if (f.no) bt.push(h('a', { class: 'btn red big', href: '#/roboh/' + f.no[1] }, f.no[0]));
+  if (f.no) bt.push(h('a', { class: 'btn primary big', href: '#/roboh/' + f.no[1] }, f.no[0]));
   if (f.link) bt.push(h('a', { class: 'btn', href: f.link[1] }, f.link[0]));
-  screen(h('p', { class: 'meta' }, 'Roboh, tidak sadar'), h('p', { class: 'q' }, f.q), f.note ? h('div', { class: 'box waspada' }, f.note) : null, h('div', { class: 'stack' }, bt), h('p', {}, h('a', { href: '#/' }, 'Kembali ke Darurat')));
+  screen(h('p', { class: 'meta' }, 'Roboh, tidak sadar'), h('p', { class: 'q' }, f.q), f.note ? h('div', { class: 'box waspada' }, h('strong', {}, 'Waspada: '), f.note) : null, h('div', { class: 'stack' }, bt), h('p', {}, h('a', { href: '#/' }, 'Kembali ke Darurat')));
 }
 
 // ---------- pemandu RJP: 110 per menit, hitung 30, ganti penolong tiap 2 menit
@@ -110,9 +110,9 @@ function coachScreen(depth = 'dewasa') {
   const BPM = 110, MS = 60000 / BPM;
   const num = h('span', { class: 'n' }, '–'), lab = h('span', {}, 'Siap');
   const pulse = h('div', { class: 'pulse' }, num, lab);
-  const swap = h('div', { class: 'swap', hidden: true, role: 'alert' }, 'Bila ada orang lain, ganti penolong sekarang');
-  const clock = h('p', { class: 'meta', style: 'text-align:center' }, '0:00');
-  const btn = h('button', { class: 'btn green big' }, 'Mulai');
+  const swap = h('div', { class: 'swap', hidden: true, role: 'alert' }, '↔ Bila ada orang lain, ganti penolong sekarang');
+  const clock = h('p', { class: 'meta timer', style: 'text-align:center' }, '0:00');
+  const btn = h('button', { class: 'btn primary big' }, 'Mulai');
   const snd = h('button', { class: 'btn' }, '');
   let sound = store.get('sound', true);
   const paintSnd = () => { snd.textContent = 'Suara: ' + (sound ? 'hidup' : 'mati (getar saja)'); };
@@ -141,14 +141,14 @@ function coachScreen(depth = 'dewasa') {
     clock.textContent = Math.floor(el / 60) + ':' + String(el % 60).padStart(2, '0');
     const due = Math.floor(el / 120);
     if (due > st.swaps) {
-      st.swaps = due; swap.textContent = st.cycle === 15 ? 'Tukar peran sekarang: yang menekan berganti, jeda sesingkat mungkin' : 'Bila ada orang lain, ganti penolong sekarang'; swap.hidden = false;
+      st.swaps = due; swap.textContent = st.cycle === 15 ? '↔ Tukar peran sekarang: yang menekan berganti, jeda sesingkat mungkin' : '↔ Bila ada orang lain, ganti penolong sekarang'; swap.hidden = false;
       if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 200]);
       setTimeout(() => { swap.hidden = true; }, 10000);
     }
     st.next += MS; st.t = setTimeout(tick, Math.max(0, st.next - performance.now()));
   }
   btn.onclick = async () => {
-    if (st.on) { st.on = false; clearTimeout(st.t); btn.textContent = 'Lanjut'; btn.className = 'btn green big'; lab.textContent = 'jeda'; return; }
+    if (st.on) { st.on = false; clearTimeout(st.t); btn.textContent = 'Lanjut'; btn.className = 'btn primary big'; lab.textContent = 'jeda'; return; }
     if (!st.ctx) { try { st.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch {} }
     try { if (st.ctx && st.ctx.state === 'suspended') await st.ctx.resume(); } catch {}
     try { if ('wakeLock' in navigator && !st.lock) st.lock = await navigator.wakeLock.request('screen'); } catch {}
@@ -166,9 +166,9 @@ function coachScreen(depth = 'dewasa') {
   document.addEventListener('visibilitychange', vis); st.vis = vis;
   screen(
     h('p', { class: 'meta' }, 'Pemandu tekan dada'),
-    h('div', { class: 'box waspada' }, 'Pemandu ini membantu menjaga irama 100–120 per menit. Ini bukan pengganti pelatihan. Telepon 119 dan minta AED.'),
+    h('div', { class: 'box waspada' }, h('strong', {}, 'Waspada: '), 'Pemandu ini membantu menjaga irama 100–120 per menit. Ini bukan pengganti pelatihan. Telepon 119 dan minta AED.'),
     pulse, swap, clock,
-    h('div', { class: 'stack' }, btn, h('a', { class: 'btn red', href: 'tel:119' }, 'Telepon 119'), h('a', { class: 'btn', href: '#/k/rjp-aed-dewasa' }, 'Langkah RJP dan AED'), snd, modeBtn),
+    h('div', { class: 'stack' }, btn, h('a', { class: 'btn emergency', href: 'tel:119' }, 'Telepon 119'), h('a', { class: 'btn', href: '#/k/rjp-aed-dewasa' }, 'Langkah RJP dan AED'), snd, modeBtn),
     h('p', { class: 'meta' }, DEP + ' Letakkan korban di alas keras, biarkan dada mengembang penuh. Setiap hitungan 30 (15 bila dua penolong pada anak atau bayi), napas bantuan 2× hanya bila terlatih: tekan Jeda, beri napas, lalu Lanjut. Bila alat AED tiba, nyalakan dan ikuti suaranya.'),
     h('p', { class: 'meta' }, 'Telepon 119 dulu dengan pengeras suara, baru buka pemandu.'),
   );
@@ -181,10 +181,10 @@ function telp119() {
   const alamat = store.get('alamat', '');
   screen(
     h('h1', {}, 'Bicara dengan 119'),
-    h('a', { class: 'btn red big', href: 'tel:119' }, 'Telepon 119'),
+    h('a', { class: 'btn emergency big', href: 'tel:119' }, 'Telepon 119'),
     h('p', {}, 'Gratis, 24 jam, dari ponsel maupun telepon rumah. Nyalakan pengeras suara.'),
     h('ol', { class: 'steps' }, c.call119.map(x => h('li', {}, splitLead(x)))),
-    alamat ? h('div', { class: 'box ingat' }, h('h3', {}, 'ALAMAT TERSIMPAN DI PERANGKAT INI'), alamat) : h('p', { class: 'meta' }, 'Simpan alamat rumah dan patokan di menu Siapkan agar tidak perlu mengingat saat panik.'),
+    alamat ? h('div', { class: 'box ingat' }, h('h3', {}, 'Alamat tersimpan di perangkat ini'), alamat) : h('p', { class: 'meta' }, 'Simpan alamat rumah dan patokan di menu Siapkan agar tidak perlu mengingat saat panik.'),
     h('p', {}, h('a', { href: '#/' }, 'Kembali ke Darurat')),
   );
 }
@@ -197,9 +197,9 @@ function belajar(t) {
   const items = DB.cards.filter(c => c.kind !== 'siapkan' && c.tracks.includes(tr[0])).sort((a, b) => a.no - b.no);
   screen(
     h('h1', {}, 'Belajar'),
-    h('div', { class: 'seg' }, TRACKS.map(x => h('a', { class: 'btn' + (x[0] === tr[0] ? ' red' : ''), href: '#/belajar/' + x[0] }, x[1]))),
+    h('div', { class: 'seg' }, TRACKS.map(x => h('a', { class: 'btn', 'aria-current': x[0] === tr[0] ? 'page' : null, href: '#/belajar/' + x[0] }, x[1]))),
     h('p', {}, tr[2] + '. Kartu langkah demi langkah dari pelatihan KITA SIAGA.'),
-    h('div', { class: 'box waspada' }, h('h3', {}, 'WASPADA'), 'Batas peran penolong. Ini pertolongan pertama, bukan pengobatan. Lakukan hanya yang sudah dilatih. Jangan memberi obat kecuali atas arahan petugas 119 atau dokter. Serahkan korban kepada tenaga kesehatan secepatnya.'),
+    h('div', { class: 'box waspada' }, h('h3', {}, 'Waspada'), 'Batas peran penolong. Ini pertolongan pertama, bukan pengobatan. Lakukan hanya yang sudah dilatih. Jangan memberi obat kecuali atas arahan petugas 119 atau dokter. Serahkan korban kepada tenaga kesehatan secepatnya.'),
     h('div', { class: 'stack' }, items.map(c => h('a', { class: 'btn', style: 'justify-content:flex-start', href: '#/k/' + c.id }, (c.status !== 'terbit' ? '(draf) ' : '') + (Number.isInteger(c.no) && c.no < 100 ? c.no + '. ' : '') + c.title))),
     h('p', {}, h('a', { href: '#/tentang' }, 'Tentang, sumber, dan riwayat perubahan')),
   );
@@ -219,7 +219,7 @@ function videoBox(c) {
   };
   const btn = h('button', { class: 'btn', type: 'button', onclick: play }, `Putar video (${mnt} menit, ±${mb} MB, butuh internet)`);
   stage.append(btn);
-  return h('div', { class: 'box video' }, h('h3', {}, 'VIDEO PELENGKAP'), stage, note);
+  return h('div', { class: 'box video' }, h('h3', {}, 'Video pelengkap'), stage, note);
 }
 function kartu(id) {
   const c = cardById(id);
@@ -235,16 +235,16 @@ function kartu(id) {
   if (c.steps) kids.push(h('ol', { class: 'steps' }, c.steps.map(s => h('li', {}, h('b', {}, s.t), s.d, s.coach ? [' ', h('a', { href: s.coach === 'usia' ? '#/roboh/usia' : '#/coach/dewasa' }, 'Buka pemandu')] : null))));
   if (c.aed) kids.push(h('h2', {}, 'Memakai AED'), h('ol', { class: 'steps' }, c.aed.map(x => h('li', {}, splitLead(x)))));
   if (c.bayi) kids.push(h('h2', {}, 'Bayi'), h('ol', { class: 'steps' }, c.bayi.map(x => h('li', {}, splitLead(x)))));
-  if (c.call119) kids.push(h('h2', {}, 'Menelepon 119'), h('a', { class: 'btn red', href: '#/119' }, 'Buka panduan bicara dengan 119'));
+  if (c.call119) kids.push(h('h2', {}, 'Menelepon 119'), h('a', { class: 'btn primary', href: '#/119' }, 'Buka panduan bicara dengan 119'));
   if (c.checklist) {
     const sk = c.storeKey || 'kotak'; const chk = store.get(sk, {});
     kids.push(h('div', { class: 'chk' }, c.checklist.map(x => h('label', {}, h('input', { type: 'checkbox', checked: !!chk[x], onchange: e => { chk[x] = e.target.checked; store.set(sk, chk); } }), x))));
   }
   if (c.extra) kids.push(h('p', {}, c.extra));
   { const vb = videoBox(c); if (vb) kids.push(vb); }
-  if (c.jangan?.length) kids.push(h('div', { class: 'box jangan' }, h('h3', {}, 'JANGAN'), ul(c.jangan)));
+  if (c.jangan?.length) kids.push(h('div', { class: 'box jangan' }, h('h3', {}, 'Jangan'), ul(c.jangan)));
   if (c.legal) kids.push(h('div', { class: 'box legal' }, h('h3', {}, 'Sebelum menolong'), c.legal));
-  kids.push(h('div', { class: 'box ingat' }, h('h3', {}, 'INGAT'), c.ingat));
+  kids.push(h('div', { class: 'box ingat' }, h('h3', {}, 'Ingat'), c.ingat));
   kids.push(h('details', {},
     h('summary', {}, 'Sumber'),
     h('ol', {}, c.sources.map(s => { const x = srcById(s.ref); return h('li', {}, `${x.publisher}. ${x.title} (${x.year}), ${String(s.loc).replace(/^TBD: /, 'halaman menunggu verifikasi: ')}`); })),
@@ -266,6 +266,11 @@ function siapkan() {
     i.oninput = () => { mine[k] = i.value; store.set('catatan', mine); };
     return [h('label', {}, l), i];
   });
+  const theme = h('input', {
+    type: 'checkbox',
+    checked: document.documentElement.dataset.theme === 'dark',
+    onchange: e => window.setSiagaTheme(e.target.checked ? 'dark' : 'light'),
+  });
   screen(
     h('h1', {}, 'Siapkan'),
     installBox(),
@@ -275,6 +280,8 @@ function siapkan() {
     h('h2', {}, 'Alamat rumah dan patokan'), alamat,
     h('h2', {}, 'Catatan saya'), fields,
     h('h2', {}, 'Kotak P3K'), h('a', { class: 'btn', href: '#/k/kotak-p3k' }, 'Isi kotak P3K rumah atau kantor'),
+    h('h2', {}, 'Pengaturan'),
+    h('div', { class: 'chk' }, h('label', {}, theme, 'Tema gelap')),
   );
 }
 
@@ -298,7 +305,7 @@ let newer = false;
 function maybeBanner() {
   const b = $('#banner');
   if (!newer) { b.hidden = true; return; }
-  b.replaceChildren('Versi baru tersedia.', h('button', { onclick: () => { navigator.serviceWorker.getRegistration().then(r => { if (r && r.waiting) { navigator.serviceWorker.addEventListener('controllerchange', () => location.reload()); r.waiting.postMessage('skip'); } else location.reload(); }); } }, 'Perbarui'));
+  b.replaceChildren('ⓘ Versi baru tersedia.', h('button', { onclick: () => { navigator.serviceWorker.getRegistration().then(r => { if (r && r.waiting) { navigator.serviceWorker.addEventListener('controllerchange', () => location.reload()); r.waiting.postMessage('skip'); } else location.reload(); }); } }, 'Perbarui'));
   b.hidden = false;
 }
 function route() {

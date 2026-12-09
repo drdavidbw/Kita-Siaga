@@ -88,18 +88,31 @@ const DIST = path.join(ROOT, 'dist');
 try { fs.rmSync(DIST, { recursive: true, force: true }); } catch { /* ruang kerja tanpa hak hapus: berkas lama ditimpa */ }
 fs.mkdirSync(DIST, { recursive: true });
 const builtAt = new Date().toISOString();
-const appSrc = ['app.js', 'style.css', 'index.html'].map(f => fs.readFileSync(path.join(ROOT, 'src', f))).join('');
-const version = crypto.createHash('sha1').update(JSON.stringify({ sources, cards }) + appSrc + fs.readFileSync(path.join(ROOT, 'src/sw.js'), 'utf8')).digest('hex').slice(0, 10);
+const SRC = path.join(ROOT, 'src');
+function staticFiles(dir, relative = '') {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    const file = path.join(relative, entry.name);
+    return entry.isDirectory() ? staticFiles(path.join(dir, entry.name), file) : [file];
+  });
+}
+const sourceFiles = staticFiles(SRC).sort();
+const hash = crypto.createHash('sha1').update(JSON.stringify({ sources, cards }));
+for (const f of sourceFiles) hash.update(f).update(fs.readFileSync(path.join(SRC, f)));
+const version = hash.digest('hex').slice(0, 10);
 const contentStr = JSON.stringify({ format: 1, builtAt, version, release: RELEASE, sources, cards });
 fs.writeFileSync(path.join(DIST, 'content.json'), contentStr);
-for (const f of fs.readdirSync(path.join(ROOT, 'src'))) if (f !== 'sw.js') fs.copyFileSync(path.join(ROOT, 'src', f), path.join(DIST, f));
+for (const f of sourceFiles) {
+  if (f === 'sw.js') continue;
+  const target = path.join(DIST, f);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.copyFileSync(path.join(SRC, f), target);
+}
 fs.writeFileSync(path.join(DIST, 'app.js'), fs.readFileSync(path.join(DIST, 'app.js'), 'utf8').replace('__VERSION__', version));
 // video: disalin ke dist/v/ dan TIDAK masuk daftar precache (service worker) maupun hitungan bundel
 const vids = [...new Set(cards.filter(c => c.video && !c.video.stale).flatMap(c => [c.video.file, c.video.poster]))];
 if (vids.length) fs.mkdirSync(path.join(DIST, 'v'), { recursive: true });
 for (const f of vids) fs.copyFileSync(path.join(ROOT, 'media', f), path.join(DIST, 'v', f));
-const files = [];
-(function walk(d, rel = '') { for (const f of fs.readdirSync(d)) { if (rel === '' && f === 'v') continue; const p = path.join(d, f); fs.statSync(p).isDirectory() ? walk(p, rel + f + '/') : files.push('./' + rel + f); } })(DIST);
+const files = ['./content.json', ...sourceFiles.filter(f => f !== 'sw.js').map(f => './' + f)];
 fs.writeFileSync(path.join(DIST, 'sw.js'), fs.readFileSync(path.join(ROOT, 'src/sw.js'), 'utf8').replace('__VERSION__', version).replace('__FILES__', JSON.stringify(['./', ...files])));
 fs.writeFileSync(path.join(DIST, 'version.json'), JSON.stringify({ version, builtAt }));
 const bytes = [...files, './sw.js'].reduce((n, f) => n + fs.statSync(path.join(DIST, f)).size, 0);

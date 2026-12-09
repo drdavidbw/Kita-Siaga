@@ -1,1 +1,16 @@
-{"name":"Kita Siaga","short_name":"Kita Siaga","description":"Pertolongan pertama untuk semua. RS Panti Rapih Yogyakarta.","lang":"id","start_url":"/","scope":"/","display":"standalone","background_color":"#ffffff","theme_color":"#b3001b","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"},{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Kita Siaga",
+  "short_name": "Kita Siaga",
+  "description": "Pertolongan pertama untuk semua. RS Panti Rapih Yogyakarta.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#F8FAFC",
+  "icons": [
+    { "src": "/icons/kita-siaga-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/kita-siaga-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/kita-siaga-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
