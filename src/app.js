@@ -194,13 +194,24 @@ const TRACKS = [['awam', 'Awam', 'Buku Pegangan Masyarakat Awam'], ['remaja', 'R
 function belajar(t) {
   setTab('belajar');
   const tr = TRACKS.find(x => x[0] === t) || TRACKS[0];
-  const items = DB.cards.filter(c => c.kind !== 'siapkan' && c.tracks.includes(tr[0])).sort((a, b) => a.no - b.no);
+  const mine = c => c.kind !== 'siapkan' && c.tracks.includes(tr[0]);
+  const lbl = (c, n) => (c.status !== 'terbit' ? '(draf) ' : '') + (n ? n + '. ' : '') + c.title;
+  const link = (c, n) => h('a', { class: 'btn', style: 'justify-content:flex-start', href: '#/k/' + c.id }, lbl(c, n));
+  let list;
+  if (tr[0] === 'anak') list = DB.cards.filter(mine).sort((a, b) => a.no - b.no).map(c => link(c, Number.isInteger(c.no) && c.no < 100 ? c.no : 0));
+  else {
+    let n = 0; list = [];
+    for (const g of DB.order) {
+      const cs = g.ids.map(cardById).filter(c => c && mine(c));
+      if (cs.length) list.push(h('h2', {}, g.group), h('div', { class: 'stack' }, cs.map(c => link(c, ++n))));
+    }
+  }
   screen(
     h('h1', {}, 'Belajar'),
     h('div', { class: 'seg' }, TRACKS.map(x => h('a', { class: 'btn', 'aria-current': x[0] === tr[0] ? 'page' : null, href: '#/belajar/' + x[0] }, x[1]))),
     h('p', {}, tr[2] + '. Kartu langkah demi langkah dari pelatihan KITA SIAGA.'),
     h('div', { class: 'box waspada' }, h('h3', {}, 'Waspada'), 'Batas peran penolong. Ini pertolongan pertama, bukan pengobatan. Lakukan hanya yang sudah dilatih. Jangan memberi obat kecuali atas arahan petugas 119 atau dokter. Serahkan korban kepada tenaga kesehatan secepatnya.'),
-    h('div', { class: 'stack' }, items.map(c => h('a', { class: 'btn', style: 'justify-content:flex-start', href: '#/k/' + c.id }, (c.status !== 'terbit' ? '(draf) ' : '') + (Number.isInteger(c.no) && c.no < 100 ? c.no + '. ' : '') + c.title))),
+    ...(tr[0] === 'anak' ? [h('div', { class: 'stack' }, list)] : list),
     h('p', {}, h('a', { href: '#/tentang' }, 'Tentang, sumber, dan riwayat perubahan')),
   );
 }

@@ -9,6 +9,7 @@ import { sources } from './content-src/sources.mjs';
 import { cards as awam } from './content-src/cards-awam.mjs';
 import { cards as shared } from './content-src/cards-shared.mjs';
 import { cards as anak } from './content-src/cards-anak.mjs';
+import { lessonOrder } from './content-src/order.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const RELEASE = process.argv.includes('--release');
@@ -79,6 +80,17 @@ for (const c of cards) {
 }
 const nos = new Set(cards.map(c => Math.floor(c.no)));
 for (const [from, n] of linkChecks) if (!nos.has(n)) err(from, `rujukan 'Kartu ${n}' tidak ada`);
+// urutan Belajar: setiap kartu Awam/Remaja (bukan 'siapkan') tepat satu kali; posisi 1, 2, 3, 5, 7 terkunci oleh rujukan 'Kartu N'
+{
+  const seen = new Map(), byId = new Map(cards.map(c => [c.id, c]));
+  for (const g of lessonOrder) for (const id of g.ids) {
+    if (!byId.has(id)) err('order:' + id, 'id tidak ada'); else if (seen.has(id)) err('order:' + id, 'muncul dua kali'); seen.set(id, g.group);
+  }
+  for (const c of cards) if (c.kind !== 'siapkan' && (c.tracks.includes('awam') || c.tracks.includes('remaja')) && !seen.has(c.id)) err(c.id, 'belum masuk content-src/order.mjs');
+  const pin = { 1: 'aman-panggil-119', 2: 'rjp-aed-dewasa', 3: 'rjp-anak-bayi', 5: 'perdarahan', 7: 'evakuasi-transportasi' };
+  const flat = lessonOrder.flatMap(g => g.ids);
+  for (const [n, id] of Object.entries(pin)) if (flat[n - 1] !== id) err('order', `posisi ${n} harus ${id} (rujukan 'Kartu ${n}' di isi kartu)`);
+}
 for (const c of cards) delete c._tbd;
 
 if (warns.length) console.log(`Peringatan (${warns.length}):\n  ` + warns.join('\n  '));
@@ -99,7 +111,7 @@ const sourceFiles = staticFiles(SRC).sort();
 const hash = crypto.createHash('sha1').update(JSON.stringify({ sources, cards }));
 for (const f of sourceFiles) hash.update(f).update(fs.readFileSync(path.join(SRC, f)));
 const version = hash.digest('hex').slice(0, 10);
-const contentStr = JSON.stringify({ format: 1, builtAt, version, release: RELEASE, sources, cards });
+const contentStr = JSON.stringify({ format: 1, builtAt, version, release: RELEASE, sources, cards, order: lessonOrder });
 fs.writeFileSync(path.join(DIST, 'content.json'), contentStr);
 for (const f of sourceFiles) {
   if (f === 'sw.js') continue;
