@@ -41,7 +41,7 @@ for (const c of cards) {
   c._tbd = tbd;
   if (c.video) { // video pelengkap: berkas ada, kecil, terkait versi kartu
     const v = c.video, f = path.join(ROOT, 'media', v.file || '');
-    if (!v.id || !v.file || !v.poster || !v.cardVersion || !v.approved?.by || !v.nathan?.file) err(c.id, 'video: id, file, poster, cardVersion, approved, nathan wajib');
+    if (!v.id || !v.file || !v.poster || !v.cardVersion || !v.nathan?.file) err(c.id, 'video: id, file, poster, cardVersion, nathan wajib');
     else if (!fs.existsSync(f) || !fs.existsSync(path.join(ROOT, 'media', v.poster))) err(c.id, `video: berkas media/${v.file} atau poster tidak ada`);
     else {
       v.bytes = fs.statSync(f).size;
@@ -49,6 +49,9 @@ for (const c of cards) {
       if (!fs.existsSync(path.join(ROOT, v.nathan.file))) err(c.id, `video: berkas tinjauan Nathan tidak ada (${v.nathan.file})`);
       v.stale = v.cardVersion !== c.version;
       if (v.stale) (RELEASE ? err : warn)(c.id, `video usang: dibuat untuk kartu v${v.cardVersion}, kartu kini v${c.version}`);
+      // hold: video sudah siap tetapi menunggu keputusan dokter; dikeluarkan dari aplikasi. approved: wajib untuk rilis.
+      if (v.hold) { warn(c.id, `video DITAHAN (tidak dipasang): ${v.hold}`); c.video = undefined; }
+      else if (!v.approved?.by) (RELEASE ? err : warn)(c.id, 'video belum disahkan (approved)');
     }
   }
   const text = JSON.stringify(c);

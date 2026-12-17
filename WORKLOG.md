@@ -78,3 +78,10 @@ NEXT: Dave menambahkan PDF AHA 2025 Bagian 6 dan 7 ke `Guidelines/`; lalu ganti 
 - 2026-11-15 22:45 dr. David: ubah kartu (rangsang nyeri masuk kartu rjp-aed-dewasa v0.1.1, label kebijakan Kita Siaga, tanpa sitasi palsu) dan izin deploy. Deploy dijalankan dr. David dari komputernya (wrangler login ada di sana).
 - 2026-11-15 23:0x Tombol 'Pasang di ponsel' (installBox): Android/Chrome lewat beforeinstallprompt, iPhone/Chrome tanpa event diberi petunjuk, hilang bila standalone atau appinstalled; tampil di layar Darurat (bawah) dan Siapkan (atas). Uji jsdom 4 skenario lulus. Perlu deploy ulang.
 - 2026-11-16 13:5x dr. David: rangsang nyeri DIHAPUS dari kartu (v0.1.2) dan video (v6, 153 dtk); alasan: awam tidak perlu, menunda tindakan. Menggantikan keputusan 2026-11-15 22:45. Media app diganti ke v6. Perlu deploy ulang.
+
+## 2026-12-17: seri 12 video 16:9 dipasang (belum disahkan, belum didorong)
+- Sumber: `Videos/v1-animasi/out/final/16x9` (01 sampai 12). 02 dan 03 berformat 4:4:4 (tidak bisa diputar di banyak ponsel; 304 dan 217 MB), di-encode ulang ke 720p yuv420p BT.709. 05 sampai 12 memakai berkas asli. Takarir sudah menempel di video; `.srt` tidak dipasang.
+- Video 02 menggantikan v6 pada kartu `rjp-aed-dewasa`; perlu pengesahan ulang.
+- `build.mjs`: `approved` wajib hanya untuk rilis; `video.hold` mengeluarkan video yang menunggu keputusan dari aplikasi.
+- Ditahan: 01 (LINDUNGI), 07 (aspirin), 09 (lepas helm), 11 (adrenalin kedua). Lihat `NATHAN_REVIEW_V2_video-seri-16x9.md`.
+- Uji (build dev, Chrome ponsel): 8 video terpasang, putar dan seek lolos, tanpa galat. Build rilis sengaja gagal sampai `approved` diisi.
