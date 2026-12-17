@@ -89,3 +89,7 @@ NEXT: Dave menambahkan PDF AHA 2025 Bagian 6 dan 7 ke `Guidelines/`; lalu ganti 
 ## 2026-12-17: kartu alergi v0.1.1 dan kartu cedera-kepala v0.1.1 dengan isi helm (disahkan dr. David, didorong)
 - Video 10 seri 16x9 sudah tayang (versi 9534f9f47f). Alergi (11) dan Cedera kepala (09) ditahan.
 - Alergi: tambah langkah suntikan kedua. Isi helm digabung ke kartu cedera-kepala; video 09 dipasang di sana. Lihat NATHAN_REVIEW_V3.
+
+## 2026-12-17 malam: video 06-11 diganti (logo Kita Siaga di kiri atas)
+- Sumber 06-11 kembali 4:4:4 (tidak bisa diputar di banyak HP); di-encode ulang 720p yuv420p BT.709 (1-3 MB per video).
+- Takarir WebVTT (line 72%, di atas label langkah). Video 10 (asma) sudah punya takarir menyatu, jadi tanpa tombol CC.

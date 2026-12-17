@@ -238,7 +238,7 @@ const ul = items => h('ul', { class: 'plain' }, items.map(x => h('li', {}, rich(
 function videoBox(c) {
   const v = c.video; if (!v || v.stale) return null;
   const mnt = Math.round(v.seconds / 60), mb = (v.bytes / 1048576).toFixed(1);
-  const note = h('p', { class: 'meta' }, 'Suara buatan komputer. Takarir Indonesia bisa dinyalakan dengan tombol di bawah video. Kartu di atas tetap sumber utama.');
+  const note = h('p', { class: 'meta' }, `Suara buatan komputer. ${v.captions ? 'Takarir Indonesia bisa dinyalakan dengan tombol di bawah video.' : 'Takarir Indonesia sudah tampil di video.'} Kartu di atas tetap sumber utama.`);
   const stage = h('div', { class: 'vstage' });
   const play = () => {
     if (navigator.onLine === false) { stage.replaceChildren(h('p', { class: 'meta' }, 'Tidak ada internet, video belum bisa diputar. Kartu dan mode darurat tetap bisa dipakai.'), btn); return; }

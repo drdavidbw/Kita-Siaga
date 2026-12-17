@@ -113,7 +113,7 @@ export const cards = [
   },
   {
     ...NEW, id: 'asma', nathan: { round: 'R2', date: '2026-11-14' },  no: 8.10, title: 'Asma dan sesak napas',
-    video: { id: 'asma', file: 'asma.mp4', poster: 'asma.jpg', captions: 'asma.vtt', seconds: 77, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'asma', file: 'asma.mp4', poster: 'asma.jpg', seconds: 77, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [HBR('Kartu 8, hlm. 30'), IFRC('hlm. 245–246, serangan asma')],
     intro: 'Tanda: napas berat, mengi, batuk, dada terasa sesak, napas cepat, cemas. Korban biasanya sudah tahu penyakitnya dan membawa inhaler (obat semprot). [1][2]',
     steps: [
