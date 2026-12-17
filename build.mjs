@@ -42,6 +42,7 @@ for (const c of cards) {
   if (c.video) { // video pelengkap: berkas ada, kecil, terkait versi kartu
     const v = c.video, f = path.join(ROOT, 'media', v.file || '');
     if (!v.id || !v.file || !v.poster || !v.cardVersion || !v.nathan?.file) err(c.id, 'video: id, file, poster, cardVersion, nathan wajib');
+    else if (v.captions && !fs.existsSync(path.join(ROOT, 'media', v.captions))) err(c.id, `video: takarir media/${v.captions} tidak ada`);
     else if (!fs.existsSync(f) || !fs.existsSync(path.join(ROOT, 'media', v.poster))) err(c.id, `video: berkas media/${v.file} atau poster tidak ada`);
     else {
       v.bytes = fs.statSync(f).size;
@@ -124,7 +125,7 @@ for (const f of sourceFiles) {
 }
 fs.writeFileSync(path.join(DIST, 'app.js'), fs.readFileSync(path.join(DIST, 'app.js'), 'utf8').replace('__VERSION__', version));
 // video: disalin ke dist/v/ dan TIDAK masuk daftar precache (service worker) maupun hitungan bundel
-const vids = [...new Set(cards.filter(c => c.video && !c.video.stale).flatMap(c => [c.video.file, c.video.poster]))];
+const vids = [...new Set(cards.filter(c => c.video && !c.video.stale).flatMap(c => [c.video.file, c.video.poster, c.video.captions].filter(Boolean)))];
 if (vids.length) fs.mkdirSync(path.join(DIST, 'v'), { recursive: true });
 for (const f of vids) fs.copyFileSync(path.join(ROOT, 'media', f), path.join(DIST, 'v', f));
 const files = ['./content.json', ...sourceFiles.filter(f => f !== 'sw.js').map(f => './' + f)];

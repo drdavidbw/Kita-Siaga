@@ -139,3 +139,6 @@ label{display:block;font-weight:600;margin:12px 0 4px}
 .ingat h3::before{content:"✓" / "";color:var(--siaga-success-text)}
 
 a:hover,a:focus-visible{text-decoration:underline}
+
+video::cue{font-size:11px;white-space:normal;background:rgba(0,0,0,.72);color:#fff}
+.vstage video+.btn{margin-top:8px;width:100%}

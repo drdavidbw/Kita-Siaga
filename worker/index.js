@@ -13,9 +13,9 @@ const safeEq = async (a, b) => {
 // Video pelengkap di /v/<berkas>. Aset statis Cloudflare tidak melayani Range (206), padahal Safari/iPhone butuh Range untuk memutar video, jadi dilayani di sini.
 export async function serveVideo(req, env) {
   const url = new URL(req.url);
-  if (!/^\/v\/[a-z0-9-]+\.(mp4|jpg)$/.test(url.pathname)) return json({ error: 'tidak ditemukan' }, 404);
+  if (!/^\/v\/[a-z0-9-]+\.(mp4|jpg|vtt)$/.test(url.pathname)) return json({ error: 'tidak ditemukan' }, 404);
   if (req.method !== 'GET' && req.method !== 'HEAD') return json({ error: 'metode tidak diizinkan' }, 405);
-  const type = url.pathname.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg';
+  const type = url.pathname.endsWith('.mp4') ? 'video/mp4' : url.pathname.endsWith('.vtt') ? 'text/vtt; charset=utf-8' : 'image/jpeg';
   const res = await env.ASSETS.fetch(new Request(url.origin + url.pathname, { method: 'GET' }));
   if (!res.ok) return json({ error: 'tidak ditemukan' }, 404);
   const buf = await res.arrayBuffer(), size = buf.byteLength;

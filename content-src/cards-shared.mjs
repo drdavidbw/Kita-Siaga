@@ -8,7 +8,7 @@ const NEW = { version: '0.1.0', status: 'terbit', signoff: { by: 'dr. David Ong'
 export const cards = [
   {
     ...NEW, id: 'balut-bidai', nathan: { round: 'R2', date: '2026-11-14' },  no: 6, title: 'Balut dan bidai',
-    video: { id: 'balut-bidai', file: 'balut-bidai.mp4', poster: 'balut-bidai.jpg', seconds: 121, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'balut-bidai', file: 'balut-bidai.mp4', poster: 'balut-bidai.jpg', captions: 'balut-bidai.vtt', seconds: 121, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [HBA('Kartu 6, hlm. 20–22'), HBR('Kartu 6, hlm. 20–22'), IFRC('hlm. 301–302, patah tulang, keseleo, dan terkilir')],
     intro: 'Bidai menahan tulang patah atau sendi cedera agar tidak bergerak, sehingga nyeri berkurang dan cedera tidak bertambah parah. Bila ragu, anggap cedera lengan atau tungkai sebagai patah tulang. [1][2][3]',
     steps: [
@@ -53,7 +53,7 @@ export const cards = [
   },
   {
     ...NEW, version: '0.1.1', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-12-17' }, reviewed: '2026-12-17', id: 'alergi-berat', nathan: { round: 'V3', date: '2026-12-17' },  no: 8.6, title: 'Alergi berat (anafilaksis)', tile: null,
-    video: { id: 'alergi-berat', file: 'alergi-berat.mp4', poster: 'alergi-berat.jpg', seconds: 87, voice: 'sintetis', cardVersion: '0.1.1', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'alergi-berat', file: 'alergi-berat.mp4', poster: 'alergi-berat.jpg', captions: 'alergi-berat.vtt', seconds: 87, voice: 'sintetis', cardVersion: '0.1.1', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [HBA('hlm. 32 (sengatan serangga, reaksi alergi berat)'), IFRC('hlm. 376–377, reaksi alergi dan anafilaksis')],
     intro: 'Alergi berat mengancam nyawa. Tanda: sesak napas, bengkak di wajah atau bibir, biduran menyebar, lemas atau pingsan setelah terpapar pemicu (sengatan serangga, makanan, obat). [1][2]',
     steps: [
@@ -69,7 +69,7 @@ export const cards = [
   },
   {
     ...NEW, version: '0.1.1', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-12-17' }, reviewed: '2026-12-17', id: 'cedera-kepala', nathan: { round: 'V3', date: '2026-12-17' },  no: 8.7, title: 'Benturan kepala dan gegar otak',
-    video: { id: 'cedera-kepala', file: 'cedera-kepala.mp4', poster: 'cedera-kepala.jpg', seconds: 195, voice: 'sintetis', cardVersion: '0.1.1', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'cedera-kepala', file: 'cedera-kepala.mp4', poster: 'cedera-kepala.jpg', captions: 'cedera-kepala.vtt', seconds: 195, voice: 'sintetis', cardVersion: '0.1.1', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [HBR('Kartu 8, hlm. 29'), IFRC('hlm. 312–313, cedera kepala dan gegar otak'), HBA('Kartu 7, hlm. 23–27, helm pengendara motor'), HBR('Kartu 8, hlm. 30, kecelakaan motor'), IFRC('hlm. 307, cedera tulang belakang')],
     intro: 'Setelah benturan kepala, orang yang pusing, bingung, mual, pandangan kabur, atau sempat tidak sadar mungkin mengalami gegar otak. Gejalanya tidak selalu langsung tampak, dan sebagian orang menyembunyikannya. [1][2]',
     steps: [
@@ -113,7 +113,7 @@ export const cards = [
   },
   {
     ...NEW, id: 'asma', nathan: { round: 'R2', date: '2026-11-14' },  no: 8.10, title: 'Asma dan sesak napas',
-    video: { id: 'asma', file: 'asma.mp4', poster: 'asma.jpg', seconds: 77, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'asma', file: 'asma.mp4', poster: 'asma.jpg', captions: 'asma.vtt', seconds: 77, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [HBR('Kartu 8, hlm. 30'), IFRC('hlm. 245–246, serangan asma')],
     intro: 'Tanda: napas berat, mengi, batuk, dada terasa sesak, napas cepat, cemas. Korban biasanya sudah tahu penyakitnya dan membawa inhaler (obat semprot). [1][2]',
     steps: [
@@ -165,7 +165,7 @@ export const cards = [
   },
   {
     ...NEW, id: 'gigitan-sengatan', nathan: { round: 'R2', date: '2026-11-14' },  no: 8.14, title: 'Gigitan hewan, ular, dan sengatan serangga',
-    video: { id: 'gigitan-sengatan', file: 'gigitan-sengatan.mp4', poster: 'gigitan-sengatan.jpg', seconds: 104, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'gigitan-sengatan', file: 'gigitan-sengatan.mp4', poster: 'gigitan-sengatan.jpg', captions: 'gigitan-sengatan.vtt', seconds: 104, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [HBA('hlm. 31–32'), HBR('Kartu 8, hlm. 32'), IFRC('hlm. 326, sengatan serangga; hlm. 340–341, gigitan ular'), { ref: 'kemenkes-rabies-2019', loc: 'hlm. 6 (sabun membunuh virus), hlm. 17–18 (cuci luka dengan sabun di bawah air mengalir ±15 menit, tanpa alat; lalu antiseptik povidon iodin atau alkohol 70%; segera ke puskesmas atau rumah sakit Rabies Center)' }],
     intro: 'Sengatan serangga umumnya ringan tetapi bisa memicu alergi berat. Gigitan ular berbisa mengancam nyawa; kuncinya korban diam dan segera ke IGD. [1][2][3]',
     steps: [

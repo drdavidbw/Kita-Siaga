@@ -7,7 +7,7 @@ const ahaAt = (loc) => ({ ref: 'aha-2025', loc });
 export const cards = [
   {
     id: 'aman-panggil-119', nathan: { round: 'R3', date: '2026-11-14' }, legalReview: 'cleared', no: 1, track: 'awam', tracks: ['awam', 'remaja'], title: 'Aman dulu, lalu panggil bantuan', tile: 'Mulai di sini', version: '0.1.0', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-11-14' }, reviewed: '2026-11-14',
-    video: { id: 'aman-panggil-119', file: 'aman-panggil-119.mp4', poster: 'aman-panggil-119.jpg', seconds: 119, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'aman-panggil-119', file: 'aman-panggil-119.mp4', poster: 'aman-panggil-119.jpg', captions: 'aman-panggil-119.vtt', seconds: 119, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [{ ref: HB, loc: 'Kartu 1, hlm. 5–6' }, { ref: 'kemenkes-119', loc: 'halaman layanan 119' }],
     intro: 'Penolong yang ikut celaka justru menambah korban. Langkah pertama selalu 3A: aman diri, aman lingkungan, aman korban. [1]',
     steps: [
@@ -40,7 +40,7 @@ export const cards = [
     jangan: ['Menekan di atas perut atau ujung tulang dada, atau di kasur empuk.', 'Menunda tekan dada untuk mencari denyut nadi atau menunggu napas kembali.', 'Menyentuh korban saat AED menganalisis atau memberi kejutan.'],
     ingat: 'Tidak sadar dan tidak bernapas normal: telepon 119, tekan dada kuat dan cepat di tengah dada, pakai AED secepatnya.',
     // Video pelengkap (Fase 2). cardVersion harus sama dengan version kartu, bila tidak video dianggap usang.
-    video: { id: 'rjp-aed-dewasa', file: 'rjp-aed-dewasa.mp4', poster: 'rjp-aed-dewasa.jpg', seconds: 131, voice: 'sintetis', cardVersion: '0.1.2', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'rjp-aed-dewasa', file: 'rjp-aed-dewasa.mp4', poster: 'rjp-aed-dewasa.jpg', captions: 'rjp-aed-dewasa.vtt', seconds: 131, voice: 'sintetis', cardVersion: '0.1.2', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
   },
   {
     id: 'rjp-anak-bayi', nathan: { round: 'R3', date: '2026-11-14' }, no: 3, track: 'awam', tracks: ['awam', 'remaja'], title: 'RJP anak dan bayi', tile: 'Anak atau bayi tidak sadar', version: '0.1.0', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-11-14' }, reviewed: '2026-11-14',
@@ -81,7 +81,7 @@ export const cards = [
   },
   {
     id: 'tersedak', nathan: { round: 'R2', date: '2026-11-14' },  no: 4, track: 'awam', tracks: ['awam', 'remaja'], title: 'Tersedak', tile: 'Tersedak', version: '0.1.0', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-11-14' }, reviewed: '2026-11-14',
-    video: { id: 'tersedak', file: 'tersedak.mp4', poster: 'tersedak.jpg', seconds: 112, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'tersedak', file: 'tersedak.mp4', poster: 'tersedak.jpg', captions: 'tersedak.vtt', seconds: 112, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [{ ref: HB, loc: 'Kartu 4, hlm. 14–16' }, { ref: 'ifrc-2025', loc: 'hlm. 238' }, ahaAt('Bagian 7 (dewasa), sumbatan berat: 5 tepukan punggung lalu 5 hentakan perut, telepon 119, batuk ringan dibiarkan batuk, hlm. S472; tekan dada bila tak bisa memeluk perut, ibu hamil, korban tidak sadar mulai RJP, jangan korek buta, hlm. S473. Bagian 6 (anak dan bayi): bayi 5 tepukan punggung + 5 tekanan dada tanpa hentakan perut, anak 5 tepukan + 5 hentakan perut, hlm. S431')],
     intro: 'Tersedak berat: tidak bisa bicara, batuk, atau bernapas; memegangi leher; wajah membiru. Bila korban masih bisa batuk keras, dorong ia terus batuk. [1][2]',
     steps: [
@@ -108,7 +108,7 @@ export const cards = [
   },
   {
     id: 'perdarahan', nathan: { round: 'R3', date: '2026-11-14' }, no: 5, track: 'awam', tracks: ['awam', 'remaja'], title: 'Perdarahan dan syok', tile: 'Perdarahan', version: '0.1.0', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-11-14' }, reviewed: '2026-11-14',
-    video: { id: 'perdarahan', file: 'perdarahan.mp4', poster: 'perdarahan.jpg', seconds: 122, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'perdarahan', file: 'perdarahan.mp4', poster: 'perdarahan.jpg', captions: 'perdarahan.vtt', seconds: 122, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [{ ref: HB, loc: 'Kartu 5, hlm. 17–19' }, { ref: 'ifrc-2025', loc: 'hlm. 256' }],
     intro: 'Perdarahan hebat bisa merenggut nyawa lebih cepat daripada ambulans tiba. Tangan Anda adalah alat pertama untuk menghentikannya. [1][2]',
     steps: [
@@ -123,7 +123,7 @@ export const cards = [
   },
   {
     id: 'luka-bakar', nathan: { round: 'R3', date: '2026-11-14' }, no: 8.1, track: 'awam', tracks: ['awam', 'remaja'], title: 'Luka bakar dan air panas', tile: 'Luka bakar', version: '0.1.0', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-11-14' }, reviewed: '2026-11-14',
-    video: { id: 'luka-bakar', file: 'luka-bakar.mp4', poster: 'luka-bakar.jpg', seconds: 77, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'luka-bakar', file: 'luka-bakar.mp4', poster: 'luka-bakar.jpg', captions: 'luka-bakar.vtt', seconds: 77, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [{ ref: HB, loc: 'Kartu 8, hlm. 28' }, { ref: 'ifrc-2025', loc: 'hlm. 288–290, luka bakar: dinginkan, tutup, kapan mencari bantuan' }],
     intro: 'Jauhkan korban dari sumber panas. Api di pakaian: berhenti, jatuhkan diri, berguling, atau tutup dengan selimut basah. [1][2]',
     steps: [
@@ -150,7 +150,7 @@ export const cards = [
   },
   {
     id: 'nyeri-dada', nathan: { round: 'R3', date: '2026-11-14' }, no: 8.3, track: 'awam', title: 'Nyeri dada: curiga serangan jantung', tile: 'Nyeri dada', version: '0.1.0', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-11-14' }, reviewed: '2026-11-14',
-    video: { id: 'nyeri-dada', file: 'nyeri-dada.mp4', poster: 'nyeri-dada.jpg', seconds: 90, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'nyeri-dada', file: 'nyeri-dada.mp4', poster: 'nyeri-dada.jpg', captions: 'nyeri-dada.vtt', seconds: 90, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [{ ref: HB, loc: 'Kartu 8, hlm. 30' }, { ref: 'ifrc-2025', loc: 'hlm. 358–360, nyeri dada dan serangan jantung (telepon 119, istirahat, minta orang membawa AED)' }],
     intro: 'Nyeri, rasa tertekan, atau terbakar di dada, bisa menjalar ke lengan kiri, rahang, atau punggung, disertai keringat dingin, sesak, atau mual. [1][2]',
     steps: [
@@ -163,7 +163,7 @@ export const cards = [
   },
   {
     id: 'stroke', nathan: { round: 'R3', date: '2026-11-14' }, no: 8.4, track: 'awam', title: 'Stroke: segera ke RS', tile: 'Stroke', version: '0.1.0', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-11-14' }, reviewed: '2026-11-14',
-    video: { id: 'stroke', file: 'stroke.mp4', poster: 'stroke.jpg', seconds: 127, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
+    video: { id: 'stroke', file: 'stroke.mp4', poster: 'stroke.jpg', captions: 'stroke.vtt', seconds: 127, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [{ ref: HB, loc: 'Kartu 8, hlm. 30' }],
     intro: 'Tanda: senyum tidak simetris (mencong), gerak separuh tubuh lemah, bicara pelo, kebas separuh tubuh, rabun mendadak, sakit kepala hebat mendadak. Satu tanda saja sudah cukup. [1]',
     steps: [

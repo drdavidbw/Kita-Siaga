@@ -238,13 +238,17 @@ const ul = items => h('ul', { class: 'plain' }, items.map(x => h('li', {}, rich(
 function videoBox(c) {
   const v = c.video; if (!v || v.stale) return null;
   const mnt = Math.round(v.seconds / 60), mb = (v.bytes / 1048576).toFixed(1);
-  const note = h('p', { class: 'meta' }, 'Suara buatan komputer. Takarir Indonesia tampil di video. Kartu di atas tetap sumber utama.');
+  const note = h('p', { class: 'meta' }, 'Suara buatan komputer. Takarir Indonesia bisa dinyalakan dengan tombol di bawah video. Kartu di atas tetap sumber utama.');
   const stage = h('div', { class: 'vstage' });
   const play = () => {
     if (navigator.onLine === false) { stage.replaceChildren(h('p', { class: 'meta' }, 'Tidak ada internet, video belum bisa diputar. Kartu dan mode darurat tetap bisa dipakai.'), btn); return; }
-    const vid = h('video', { controls: true, playsinline: true, preload: 'metadata', poster: '/v/' + v.poster, src: '/v/' + v.file, 'aria-label': 'Video ' + c.title });
+    const vid = h('video', { controls: true, playsinline: true, preload: 'metadata', poster: '/v/' + v.poster, src: '/v/' + v.file, 'aria-label': 'Video ' + c.title }, v.captions ? h('track', { kind: 'captions', srclang: 'id', label: 'Indonesia', src: '/v/' + v.captions }) : null);
+    const cc = h('button', { class: 'btn', type: 'button', 'aria-pressed': 'false' });
+    const setCC = on => { const tt = vid.textTracks[0]; if (tt) tt.mode = on ? 'showing' : 'disabled'; cc.setAttribute('aria-pressed', String(on)); cc.textContent = on ? 'Takarir: nyala (ketuk untuk mematikan)' : 'Takarir: mati (ketuk untuk menyalakan)'; store.set('takarir', on); };
+    cc.addEventListener('click', () => setCC(!store.get('takarir', false)));
+    vid.addEventListener('loadedmetadata', () => setCC(store.get('takarir', false)), { once: true });
     vid.addEventListener('error', () => stage.replaceChildren(h('p', { class: 'meta' }, 'Video tidak dapat dimuat sekarang. Ikuti langkah pada kartu.'), btn));
-    stage.replaceChildren(vid); vid.play().catch(() => {});
+    stage.replaceChildren(vid, ...(v.captions ? [cc] : [])); setCC(store.get('takarir', false)); vid.play().catch(() => {});
   };
   const btn = h('button', { class: 'btn', type: 'button', onclick: play }, `Putar video (${mnt} menit, ±${mb} MB, butuh internet)`);
   stage.append(btn);
