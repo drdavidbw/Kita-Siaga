@@ -1,6 +1,6 @@
 # Nathan, tinjauan V3 (2026-12-17): kartu Alergi berat v0.1.1 dan kartu Benturan kepala dan gegar otak v0.1.1 (helm digabung)
 
-Status: DRAF, menunggu pengesahan dr. David Ong. Tinjauan ini memeriksa teks kartu terhadap narasi video (.srt) dan pedoman di vault. Audio tidak didengarkan. Suara video: sintetis (dikonfirmasi dr. David 2026-12-17).
+Status: DISAHKAN dr. David Ong 2026-12-17 (kartu dan video), termasuk teknik lepas helm tanpa sumber pedoman, yang ia terima. Tinjauan ini memeriksa teks kartu terhadap narasi video (.srt) dan pedoman di vault. Audio tidak didengarkan. Suara video: sintetis (dikonfirmasi dr. David 2026-12-17).
 
 ## Alergi berat v0.1.1
 - Perubahan: langkah "Suntikan kedua" ditambah (5 menit, 119 belum tiba, korban punya suntikan kedua); "Catat jam suntikan" ditambah ke langkah obat.

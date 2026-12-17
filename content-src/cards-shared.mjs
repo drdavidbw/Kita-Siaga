@@ -52,8 +52,8 @@ export const cards = [
     ingat: 'Pindahkan hanya bila berbahaya. Angkat dengan kaki, bukan punggung. Satu komando, gerak bersama.',
   },
   {
-    ...NEW, version: '0.1.1', status: 'draf', signoff: null, id: 'alergi-berat', nathan: { round: 'V3', date: '2026-12-17' },  no: 8.6, title: 'Alergi berat (anafilaksis)', tile: null,
-    video: { id: 'alergi-berat', file: 'alergi-berat.mp4', poster: 'alergi-berat.jpg', seconds: 87, voice: 'sintetis', cardVersion: '0.1.1', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' } },
+    ...NEW, version: '0.1.1', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-12-17' }, reviewed: '2026-12-17', id: 'alergi-berat', nathan: { round: 'V3', date: '2026-12-17' },  no: 8.6, title: 'Alergi berat (anafilaksis)', tile: null,
+    video: { id: 'alergi-berat', file: 'alergi-berat.mp4', poster: 'alergi-berat.jpg', seconds: 87, voice: 'sintetis', cardVersion: '0.1.1', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [HBA('hlm. 32 (sengatan serangga, reaksi alergi berat)'), IFRC('hlm. 376–377, reaksi alergi dan anafilaksis')],
     intro: 'Alergi berat mengancam nyawa. Tanda: sesak napas, bengkak di wajah atau bibir, biduran menyebar, lemas atau pingsan setelah terpapar pemicu (sengatan serangga, makanan, obat). [1][2]',
     steps: [
@@ -68,8 +68,8 @@ export const cards = [
     ingat: 'Sesak, bibir atau wajah bengkak, biduran menyebar, atau lemas setelah terpapar pemicu: telepon 119, bantu suntikan adrenalin miliknya bila ada.',
   },
   {
-    ...NEW, version: '0.1.1', status: 'draf', signoff: null, id: 'cedera-kepala', nathan: { round: 'V3', date: '2026-12-17' },  no: 8.7, title: 'Benturan kepala dan gegar otak',
-    video: { id: 'cedera-kepala', file: 'cedera-kepala.mp4', poster: 'cedera-kepala.jpg', seconds: 195, voice: 'sintetis', cardVersion: '0.1.1', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' } },
+    ...NEW, version: '0.1.1', status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-12-17' }, reviewed: '2026-12-17', id: 'cedera-kepala', nathan: { round: 'V3', date: '2026-12-17' },  no: 8.7, title: 'Benturan kepala dan gegar otak',
+    video: { id: 'cedera-kepala', file: 'cedera-kepala.mp4', poster: 'cedera-kepala.jpg', seconds: 195, voice: 'sintetis', cardVersion: '0.1.1', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, approved: { by: 'dr. David Ong', date: '2026-12-17' } },
     sources: [HBR('Kartu 8, hlm. 29'), IFRC('hlm. 312–313, cedera kepala dan gegar otak'), HBA('Kartu 7, hlm. 23–27, helm pengendara motor'), HBR('Kartu 8, hlm. 30, kecelakaan motor'), IFRC('hlm. 307, cedera tulang belakang')],
     intro: 'Setelah benturan kepala, orang yang pusing, bingung, mual, pandangan kabur, atau sempat tidak sadar mungkin mengalami gegar otak. Gejalanya tidak selalu langsung tampak, dan sebagian orang menyembunyikannya. [1][2]',
     steps: [

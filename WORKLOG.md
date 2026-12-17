@@ -86,6 +86,6 @@ NEXT: Dave menambahkan PDF AHA 2025 Bagian 6 dan 7 ke `Guidelines/`; lalu ganti 
 - Ditahan: 01 (LINDUNGI), 07 (aspirin), 09 (lepas helm), 11 (adrenalin kedua). Lihat `NATHAN_REVIEW_V2_video-seri-16x9.md`.
 - Uji (build dev, Chrome ponsel): 8 video terpasang, putar dan seek lolos, tanpa galat. Build rilis sengaja gagal sampai `approved` diisi.
 
-## 2026-12-17: kartu alergi v0.1.1 dan kartu cedera-kepala v0.1.1 dengan isi helm (draf, belum disahkan, belum didorong)
+## 2026-12-17: kartu alergi v0.1.1 dan kartu cedera-kepala v0.1.1 dengan isi helm (disahkan dr. David, didorong)
 - Video 10 seri 16x9 sudah tayang (versi 9534f9f47f). Alergi (11) dan Cedera kepala (09) ditahan.
 - Alergi: tambah langkah suntikan kedua. Isi helm digabung ke kartu cedera-kepala; video 09 dipasang di sana. Lihat NATHAN_REVIEW_V3.
