@@ -4,7 +4,7 @@
 // Kartu khusus Awam (nyeri-dada, stroke, triase-bencana) otomatis dilewati di jalur Remaja.
 export const lessonOrder = [
   { group: 'Dasar dan henti jantung', ids: ['aman-panggil-119', 'rjp-aed-dewasa', 'rjp-anak-bayi', 'tersedak'] },
-  { group: 'Perdarahan dan cedera', ids: ['perdarahan', 'balut-bidai', 'evakuasi-transportasi', 'cedera-kepala', 'kecelakaan-motor', 'luka-bakar', 'mimisan'] },
+  { group: 'Perdarahan dan cedera', ids: ['perdarahan', 'balut-bidai', 'evakuasi-transportasi', 'cedera-kepala', 'lepas-helm', 'kecelakaan-motor', 'luka-bakar', 'mimisan'] },
   { group: 'Tidak sadar dan sakit mendadak', ids: ['posisi-pemulihan', 'pingsan', 'kejang', 'asma', 'alergi-berat', 'gula-darah-rendah', 'nyeri-dada', 'stroke'] },
   { group: 'Lingkungan dan keracunan', ids: ['tenggelam', 'kepanasan', 'kedinginan', 'gigitan-sengatan', 'keracunan'] },
   { group: 'Bencana dan dukungan', ids: ['siaga-bencana', 'triase-bencana', 'dukungan-psikologis'] },

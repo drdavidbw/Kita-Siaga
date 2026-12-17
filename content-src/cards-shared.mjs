@@ -52,14 +52,15 @@ export const cards = [
     ingat: 'Pindahkan hanya bila berbahaya. Angkat dengan kaki, bukan punggung. Satu komando, gerak bersama.',
   },
   {
-    ...NEW, id: 'alergi-berat', nathan: { round: 'R2', date: '2026-11-14' },  no: 8.6, title: 'Alergi berat (anafilaksis)', tile: null,
-    video: { id: 'alergi-berat', file: 'alergi-berat.mp4', poster: 'alergi-berat.jpg', seconds: 87, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, hold: "video menyuruh suntikan adrenalin kedua bila tidak membaik setelah 5 menit; kartu hanya 'ikuti petunjuk petugas 119'. Keputusan dr. David 2026-12-17: ikut video; kartu perlu ditambah aturan suntikan kedua + review Nathan, lalu disahkan ulang." },
+    ...NEW, version: '0.1.1', status: 'draf', signoff: null, id: 'alergi-berat', nathan: { round: 'V3', date: '2026-12-17' },  no: 8.6, title: 'Alergi berat (anafilaksis)', tile: null,
+    video: { id: 'alergi-berat', file: 'alergi-berat.mp4', poster: 'alergi-berat.jpg', seconds: 87, voice: 'sintetis', cardVersion: '0.1.1', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' } },
     sources: [HBA('hlm. 32 (sengatan serangga, reaksi alergi berat)'), IFRC('hlm. 376–377, reaksi alergi dan anafilaksis')],
     intro: 'Alergi berat mengancam nyawa. Tanda: sesak napas, bengkak di wajah atau bibir, biduran menyebar, lemas atau pingsan setelah terpapar pemicu (sengatan serangga, makanan, obat). [1][2]',
     steps: [
       { t: 'Jauhkan dari pemicu', d: 'Hentikan kontak dengan pemicu bila diketahui, misalnya buang sengat lebah.' },
       { t: 'Telepon 119', d: 'Curiga alergi berat: segera telepon 119, jangan menunggu membaik.' },
-      { t: 'Bantu obat miliknya', d: 'Bila korban membawa suntikan adrenalin otomatis resep dokternya sendiri, bantu ia memakainya di paha luar, boleh menembus pakaian yang tidak tebal. Ikuti petunjuk petugas 119.' },
+      { t: 'Bantu obat miliknya', d: 'Bila korban membawa suntikan adrenalin otomatis resep dokternya sendiri, bantu ia memakainya di paha luar, boleh menembus pakaian yang tidak tebal. Catat jam suntikan. Ikuti petunjuk petugas 119.' },
+      { t: 'Suntikan kedua', d: 'Tidak membaik setelah 5 menit, petugas belum tiba, dan korban membawa suntikan kedua: bantu ia memakainya. Ikuti petunjuk petugas 119. [2]' },
       { t: 'Temani dan awasi', d: 'Awasi napas dan kesadaran. Tidak sadar dan tidak bernapas normal: RJP (Kartu 2).' },
     ],
     extra: 'Reaksi bisa kambuh lagi setelah membaik, sampai beberapa hari kemudian, jadi korban tetap harus diperiksa di fasilitas kesehatan.',
@@ -68,7 +69,6 @@ export const cards = [
   },
   {
     ...NEW, id: 'cedera-kepala', nathan: { round: 'R2', date: '2026-11-14' },  no: 8.7, title: 'Benturan kepala dan gegar otak',
-    video: { id: 'cedera-kepala', file: 'cedera-kepala.mp4', poster: 'cedera-kepala.jpg', seconds: 195, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' }, hold: "video 3 menit memuat teknik lepas helm oleh dua penolong yang tidak ada di kartu (kartu hanya: helm tetap terpasang); ilustrasi helm kurang jelas. Putuskan: pindah ke kartu Kecelakaan motor, potong, atau tambah ke kartu." },
     sources: [HBR('Kartu 8, hlm. 29'), IFRC('hlm. 312–313, cedera kepala dan gegar otak')],
     intro: 'Setelah benturan kepala, orang yang pusing, bingung, mual, pandangan kabur, atau sempat tidak sadar mungkin mengalami gegar otak. Gejalanya tidak selalu langsung tampak, dan sebagian orang menyembunyikannya. [1][2]',
     steps: [
@@ -79,6 +79,22 @@ export const cards = [
     ],
     jangan: ['Membiarkan pemain yang terbentur kembali bermain pada hari yang sama.'],
     ingat: 'Setelah benturan kepala: berhenti, awasi 24 jam, dan telepon 119 bila ada tanda bahaya.',
+  },
+  {
+    ...NEW, status: 'draf', signoff: null, id: 'lepas-helm', nathan: { round: 'V3', date: '2026-12-17' }, no: 8.71, title: 'Cedera kepala dan helm',
+    video: { id: 'lepas-helm', file: 'lepas-helm.mp4', poster: 'lepas-helm.jpg', seconds: 195, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V2', date: '2026-12-17', file: 'NATHAN_REVIEW_V2_video-seri-16x9.md' } },
+    sources: [HBA('Kartu 7, hlm. 23–27, helm pengendara motor'), HBR('Kartu 8, hlm. 30, kecelakaan motor'), IFRC('hlm. 307, cedera tulang belakang')],
+    intro: 'Pengendara motor yang jatuh dan terbentur kepala bisa juga cedera leher. Helm yang dipakai korban sebaiknya tetap terpasang sampai petugas medis tiba. Melepas helm hanya bila benar-benar perlu untuk menolong nyawa. [1][2][3]',
+    steps: [
+      { t: 'Amankan lokasi, panggil bantuan', d: 'Pastikan aman dari lalu lintas, lalu telepon 119.' },
+      { t: 'Tahan kepala segaris', d: 'Minta korban diam. Tahan kepala agar kepala, leher, dan badan tetap segaris.' },
+      { t: 'Biarkan helm terpasang', d: 'Biarkan helm sampai petugas medis tiba.' },
+      { t: 'Lepas helm hanya bila perlu', d: 'Bila helm menghalangi jalan napas atau pertolongan yang menyelamatkan nyawa, misalnya untuk menangani muntahan atau darah. Lakukan berdua, dua penolong yang terlatih bila ada. Korban tidak bernapas normal: mulai RJP (Kartu 2) tanpa menunda untuk melepas helm, bila RJP bisa dilakukan tanpa melepasnya.' },
+      { t: 'Cara berdua', d: 'Penolong pertama di sisi korban menyangga rahang dan leher. Penolong kedua membuka tali helm dan memegang kedua sisi helm, lalu melepasnya perlahan sementara penolong pertama terus menyangga. Setelah helm lepas, penolong kedua mengambil alih penyanggaan kepala dan leher dengan hati-hati sampai petugas tiba.' },
+      { t: 'Luka dan gegar otak', d: 'Luka kepala berdarah: tekan dengan kain bersih. Tidak sadar, kejang, atau makin bingung dan mengantuk: telepon 119 (lihat juga kartu Benturan kepala dan gegar otak).' },
+    ],
+    jangan: ['Melepas helm sendirian, kecuali benar-benar perlu untuk membuka jalan napas atau tindakan penyelamat dan tidak ada penolong lain.', 'Menunda RJP untuk melepas helm bila RJP bisa dilakukan tanpa melepasnya.', 'Menarik korban menyamping, atau membiarkannya langsung pulang mengendarai motor.'],
+    ingat: 'Benturan kepala saat naik motor: jaga kepala segaris, helm tetap terpasang, lepas hanya bila perlu dan berdua.',
   },
   {
     ...NEW, id: 'kepanasan', nathan: { round: 'R2', date: '2026-11-14' },  no: 8.8, title: 'Kepanasan dan sengatan panas',

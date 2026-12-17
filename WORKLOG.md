@@ -85,3 +85,7 @@ NEXT: Dave menambahkan PDF AHA 2025 Bagian 6 dan 7 ke `Guidelines/`; lalu ganti 
 - `build.mjs`: `approved` wajib hanya untuk rilis; `video.hold` mengeluarkan video yang menunggu keputusan dari aplikasi.
 - Ditahan: 01 (LINDUNGI), 07 (aspirin), 09 (lepas helm), 11 (adrenalin kedua). Lihat `NATHAN_REVIEW_V2_video-seri-16x9.md`.
 - Uji (build dev, Chrome ponsel): 8 video terpasang, putar dan seek lolos, tanpa galat. Build rilis sengaja gagal sampai `approved` diisi.
+
+## 2026-12-17: kartu alergi v0.1.1 dan kartu baru lepas-helm (draf, belum disahkan, belum didorong)
+- Video 10 seri 16x9 sudah tayang (versi 9534f9f47f). Alergi (11) dan Cedera kepala (09) ditahan.
+- Alergi: tambah langkah suntikan kedua. Video 09 dipindah ke kartu baru lepas-helm. Lihat NATHAN_REVIEW_V3.
