@@ -196,7 +196,8 @@ function belajar(t) {
   const tr = TRACKS.find(x => x[0] === t) || TRACKS[0];
   const mine = c => c.kind !== 'siapkan' && c.tracks.includes(tr[0]);
   const lbl = (c, n) => (c.status !== 'terbit' ? '(draf) ' : '') + (n ? n + '. ' : '') + c.title;
-  const link = (c, n) => h('a', { class: 'btn', style: 'justify-content:flex-start', href: '#/k/' + c.id }, lbl(c, n));
+  const hasVid = c => c.video && !c.video.stale;
+  const link = (c, n) => h('a', { class: 'btn', style: 'justify-content:flex-start', href: '#/k/' + c.id }, lbl(c, n), hasVid(c) ? h('span', { class: 'meta', style: 'margin-left:auto;padding-left:8px;white-space:nowrap' }, '▶ Video') : null);
   let list;
   if (tr[0] === 'anak') list = DB.cards.filter(mine).sort((a, b) => a.no - b.no).map(c => link(c, Number.isInteger(c.no) && c.no < 100 ? c.no : 0));
   else {
@@ -211,8 +212,25 @@ function belajar(t) {
     h('div', { class: 'seg' }, TRACKS.map(x => h('a', { class: 'btn', 'aria-current': x[0] === tr[0] ? 'page' : null, href: '#/belajar/' + x[0] }, x[1]))),
     h('p', {}, tr[2] + '. Kartu langkah demi langkah dari pelatihan KITA SIAGA.'),
     h('div', { class: 'box waspada' }, h('h3', {}, 'Waspada'), 'Batas peran penolong. Ini pertolongan pertama, bukan pengobatan. Lakukan hanya yang sudah dilatih. Jangan memberi obat kecuali atas arahan petugas 119 atau dokter. Serahkan korban kepada tenaga kesehatan secepatnya.'),
+    ...(DB.cards.some(c => mine(c) && hasVid(c)) ? [h('p', {}, h('a', { class: 'btn', href: '#/video/' + tr[0] }, `▶ Semua video (${DB.cards.filter(c => mine(c) && hasVid(c)).length})`))] : []),
     ...(tr[0] === 'anak' ? [h('div', { class: 'stack' }, list)] : list),
     h('p', {}, h('a', { href: '#/tentang' }, 'Tentang, sumber, dan riwayat perubahan')),
+  );
+}
+function semuaVideo(t) {
+  setTab('belajar');
+  const tr = TRACKS.find(x => x[0] === t) || TRACKS[0];
+  const ok = c => c.kind !== 'siapkan' && c.tracks.includes(tr[0]) && c.video && !c.video.stale;
+  let cs;
+  if (tr[0] === 'anak') cs = DB.cards.filter(ok).sort((a, b) => a.no - b.no);
+  else cs = DB.order.flatMap(g => g.ids.map(cardById)).filter(c => c && ok(c));
+  const min = c => Math.max(1, Math.round(c.video.seconds / 60));
+  screen(
+    h('h1', {}, 'Semua video'),
+    h('div', { class: 'seg' }, TRACKS.map(x => h('a', { class: 'btn', 'aria-current': x[0] === tr[0] ? 'page' : null, href: '#/video/' + x[0] }, x[1]))),
+    h('p', {}, 'Video pelengkap kartu. Setiap video dibuka di kartunya; kartu tetap sumber utama. Video butuh internet, kartu tidak.'),
+    cs.length ? h('div', { class: 'stack' }, cs.map(c => h('a', { class: 'btn', style: 'justify-content:flex-start', href: '#/k/' + c.id }, c.title, h('span', { class: 'meta', style: 'margin-left:auto;padding-left:8px;white-space:nowrap' }, `▶ ${min(c)} mnt`)))) : h('p', {}, 'Belum ada video untuk jalur ini.'),
+    h('p', {}, h('a', { href: '#/belajar/' + tr[0] }, 'Kembali ke Belajar')),
   );
 }
 const ul = items => h('ul', { class: 'plain' }, items.map(x => h('li', {}, rich(x))));
@@ -328,6 +346,7 @@ function route() {
   else if (a === 'coach') coachScreen(b);
   else if (a === '119') telp119();
   else if (a === 'belajar') belajar(b);
+  else if (a === 'video') semuaVideo(b);
   else if (a === 'k') kartu(b);
   else if (a === 'siapkan') siapkan();
   else if (a === 'tentang') tentang();
