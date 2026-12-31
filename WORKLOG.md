@@ -93,3 +93,8 @@ NEXT: Dave menambahkan PDF AHA 2025 Bagian 6 dan 7 ke `Guidelines/`; lalu ganti 
 ## 2026-12-17 malam: video 06-11 diganti (logo Kita Siaga di kiri atas)
 - Sumber 06-11 kembali 4:4:4 (tidak bisa diputar di banyak HP); di-encode ulang 720p yuv420p BT.709 (1-3 MB per video).
 - Takarir WebVTT (line 72%, di atas label langkah). Video 10 (asma) sudah punya takarir menyatu, jadi tanpa tombol CC.
+
+## 2026-12-31: video 13 "Saat Gempa Datang" dipasang di kartu Siaga bencana (disahkan dr. David, didorong)
+- Sumber: `Videos/v1-animasi/out/final/16x9/13 Saat Gempa Datang 16x9.mp4` (1080p, 123 dtk). Di-encode ulang 720p yuv420p BT.709 (7,4 MB), poster detik 18, takarir WebVTT dari .srt (line 72%).
+- Kartu `siaga-bencana` v0.1.0 mendapat field `video`; tampil di kartu dan di "Semua video" (awam, remaja).
+- Nathan V4: LULUS DENGAN CATATAN (isi tambahan video belum ada di kartu; logo Siaga Bencana). Lihat NATHAN_REVIEW_V4_video-saat-gempa-datang.md.

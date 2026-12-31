@@ -233,6 +233,7 @@ export const cards = [
     extra: 'Tas siaga bencana untuk keluarga: air minum, makanan tahan lama, senter dan baterai, radio kecil, obat pribadi, kotak P3K, masker, peluit, pakaian ganti, fotokopi dokumen penting dalam plastik, uang tunai, pengisi daya ponsel. Peran warga: ikuti arahan BPBD dan petugas, bantu lansia, anak kecil, ibu hamil, dan penyandang disabilitas, beri pertolongan pertama bila aman, sebarkan hanya informasi resmi, dan jangan menyebar foto korban.',
     jangan: ['Kembali ke bangunan untuk mengambil barang.', 'Menyebarkan kabar yang belum jelas atau foto korban.'],
     ingat: 'Selamatkan diri dulu, ikuti petugas, bantu yang paling rentan, sebarkan hanya informasi resmi.',
+    video: { id: 'saat-gempa-datang', file: 'saat-gempa-datang.mp4', poster: 'saat-gempa-datang.jpg', captions: 'saat-gempa-datang.vtt', seconds: 123, voice: 'sintetis', cardVersion: '0.1.0', nathan: { round: 'V4', date: '2026-12-31', file: 'NATHAN_REVIEW_V4_video-saat-gempa-datang.md' }, approved: { by: 'dr. David Ong', date: '2026-12-31' } },
   },
   {
     ...NEW, id: 'triase-bencana', nathan: { round: 'R3', date: '2026-11-14' }, no: 9.5, tracks: ['awam'], status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-11-14' }, title: 'Triase saat bencana (START)',
