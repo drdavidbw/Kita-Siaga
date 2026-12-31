@@ -221,7 +221,7 @@ export const cards = [
     ingat: 'Lihat kebutuhan, dengarkan tanpa memaksa, hubungkan dengan orang dan bantuan.',
   },
   {
-    ...NEW, id: 'siaga-bencana', version: '0.2.0', signoff: { by: 'dr. David Ong', date: '2026-12-31' }, reviewed: '2026-12-31', nathan: { round: 'V4', date: '2026-12-31' }, no: 9, title: 'Siaga bencana',
+    ...NEW, id: 'siaga-bencana', version: '0.2.1', signoff: { by: 'dr. David Ong', date: '2026-12-31' }, reviewed: '2026-12-31', nathan: { round: 'V4', date: '2026-12-31' }, no: 9, title: 'Gempa bumi',
     sources: [HBR('Kartu 9, hlm. 32–34'), { ref: 'bnpb-tttb-2019', loc: 'gempa bumi hlm. 20–23 (berlindung di bawah meja, lindungi kepala dengan bantal atau helm, jangan memakai lift, di luar jauhi pohon, tiang, listrik, dan bangunan, di kendaraan menepi dan hindari jembatan, waspadai gempa susulan); tsunami hlm. 24–28 (segera ke tempat tinggi tanpa menunggu peringatan, jangan kembali sebelum dinyatakan aman)' }, { ref: 'bmkg-antisipasi-gempa', loc: 'bagian saat dan setelah gempa: lindungi kepala dan badan, keluar hanya bila aman, jauhi pantai, keluar dengan tertib lewat tangga, periksa kebocoran gas dan jangan menyalakan api, minta bantuan untuk luka berat, gempa susulan, jangan terpancing isu' }, { ref: 'shakeout-dcho', loc: 'pengguna kursi roda: kunci roda, membungkuk, lindungi kepala dan leher, bertahan sampai guncangan berhenti' }],
     intro: 'Yogyakarta rawan gempa dan erupsi gunung api. Menyelamatkan diri sendiri adalah langkah pertama menolong orang lain. [1]',
     steps: [
@@ -238,7 +238,7 @@ export const cards = [
     extra: 'Tas siaga bencana untuk keluarga: air minum, makanan tahan lama, senter dan baterai, radio kecil, obat pribadi, kotak P3K, masker, peluit, pakaian ganti, fotokopi dokumen penting dalam plastik, uang tunai, pengisi daya ponsel. Peran warga: ikuti arahan BPBD dan petugas, bantu lansia, anak kecil, ibu hamil, dan penyandang disabilitas, beri pertolongan pertama bila aman, sebarkan hanya informasi resmi, dan jangan menyebar foto korban.',
     jangan: ['Kembali ke bangunan untuk mengambil barang atau masuk ke bangunan yang rusak.', 'Menyebarkan kabar yang belum jelas atau foto korban.'],
     ingat: 'Gempa: merunduk, berlindung, bertahan, lalu keluar dengan tenang. Selamatkan diri dulu, ikuti BMKG dan BPBD, bantu yang paling rentan, sebarkan hanya informasi resmi.',
-    video: { id: 'saat-gempa-datang', file: 'saat-gempa-datang.mp4', poster: 'saat-gempa-datang.jpg', captions: 'saat-gempa-datang.vtt', seconds: 123, voice: 'sintetis', cardVersion: '0.2.0', nathan: { round: 'V4', date: '2026-12-31', file: 'NATHAN_REVIEW_V4_video-saat-gempa-datang.md' }, approved: { by: 'dr. David Ong', date: '2026-12-31' } },
+    video: { id: 'saat-gempa-datang', file: 'saat-gempa-datang.mp4', poster: 'saat-gempa-datang.jpg', captions: 'saat-gempa-datang.vtt', seconds: 123, voice: 'sintetis', cardVersion: '0.2.1', nathan: { round: 'V4', date: '2026-12-31', file: 'NATHAN_REVIEW_V4_video-saat-gempa-datang.md' }, approved: { by: 'dr. David Ong', date: '2026-12-31' } },
   },
   {
     ...NEW, id: 'triase-bencana', nathan: { round: 'R3', date: '2026-11-14' }, no: 9.5, tracks: ['awam'], status: 'terbit', signoff: { by: 'dr. David Ong', date: '2026-11-14' }, title: 'Triase saat bencana (START)',
