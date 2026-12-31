@@ -98,3 +98,4 @@ NEXT: Dave menambahkan PDF AHA 2025 Bagian 6 dan 7 ke `Guidelines/`; lalu ganti 
 - Sumber: `Videos/v1-animasi/out/final/16x9/13 Saat Gempa Datang 16x9.mp4` (1080p, 123 dtk). Di-encode ulang 720p yuv420p BT.709 (7,4 MB), poster detik 18, takarir WebVTT dari .srt (line 72%).
 - Kartu `siaga-bencana` v0.1.0 mendapat field `video`; tampil di kartu dan di "Semua video" (awam, remaja).
 - Nathan V4: LULUS DENGAN CATATAN (isi tambahan video belum ada di kartu; logo Siaga Bencana). Lihat NATHAN_REVIEW_V4_video-saat-gempa-datang.md.
+- 13:xx Kartu `siaga-bencana` v0.2.0 (atas instruksi dr. David): langkah gempa mengikuti video, "Ikuti BMKG dan BPBD", sumber BNPB 2019, BMKG, ShakeOut ditambahkan ke sources.mjs. Video: alamat bencana.pantirapih.com dihapus dari kartu penutup (master 16:9 dan 9:16 di Videos/v1-animasi/out/final ikut diganti; aslinya disimpan di _backup_url). `cardVersion` 0.2.0. Nathan V4 diperbarui: LULUS.
