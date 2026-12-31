@@ -28,3 +28,4 @@ LULUS DENGAN CATATAN. Tindak lanjut yang disarankan (tidak menghalangi tayang):
 - Kursi roda tidak dibahas BNPB; sumbernya ShakeOut (pedoman internasional, peringkat 3).
 - Alamat bencana.pantirapih.com dihapus dari kartu penutup video (master 16:9, 9:16, dan versi aplikasi). Logo Siaga Bencana tetap.
 - Temuan 1 dan 2 di atas: SELESAI. Hasil akhir: LULUS.
+- Kartu dipecah (instruksi dr. David): Gempa bumi v0.3.0 hanya berisi gempa; banjir, erupsi, kebakaran, tas siaga, dan peran warga pindah ke kartu baru `banjir-erupsi-kebakaran` dengan teks asli kartu Siaga bencana v0.1.0 (ditinjau Nathan R3 2026-11-14). Video tetap cocok dengan kartu Gempa bumi.

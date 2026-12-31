@@ -7,5 +7,5 @@ export const lessonOrder = [
   { group: 'Perdarahan dan cedera', ids: ['perdarahan', 'balut-bidai', 'evakuasi-transportasi', 'cedera-kepala', 'kecelakaan-motor', 'luka-bakar', 'mimisan'] },
   { group: 'Tidak sadar dan sakit mendadak', ids: ['posisi-pemulihan', 'pingsan', 'kejang', 'asma', 'alergi-berat', 'gula-darah-rendah', 'nyeri-dada', 'stroke'] },
   { group: 'Lingkungan dan keracunan', ids: ['tenggelam', 'kepanasan', 'kedinginan', 'gigitan-sengatan', 'keracunan'] },
-  { group: 'Bencana dan dukungan', ids: ['siaga-bencana', 'triase-bencana', 'dukungan-psikologis'] },
+  { group: 'Bencana dan dukungan', ids: ['siaga-bencana', 'banjir-erupsi-kebakaran', 'triase-bencana', 'dukungan-psikologis'] },
 ];
